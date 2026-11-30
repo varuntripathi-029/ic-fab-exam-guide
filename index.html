@@ -9,18 +9,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one reading column, sticky chapter strip; cleanroom "yellow-light" amber accent on cool wafer greys */
+/* Layout: one reading column, sticky chapter strip; thin-film oxide palette: teal, indigo ink, magenta interference fringe */
 :root{
-  --bg:#f4f6f8; --surface:#ffffff; --fg:#17202a; --muted:#566370; --line:#d9e0e6;
-  --accent:#b86e00; --accent-soft:#fff1d6; --key:#0d5c8c; --key-soft:#e3f0f8; --warn:#a3261b; --warn-soft:#fbe6e3;
+  --bg:#eef1f0;--surface:#ffffff;--fg:#14232a;--muted:#52646b;--line:#d3dcdc;--accent:#0d6e68;--accent-soft:#dcefed;--key:#3b3f9a;--key-soft:#e6e7f6;--warn:#a3245e;--warn-soft:#f7e1ea;--on-accent:#ffffff;
   --f-display:"Space Grotesk",system-ui,sans-serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#11161b; --surface:#182029; --fg:#e4e9ee; --muted:#9aa8b5; --line:#2a3540;
-  --accent:#f0a83a; --accent-soft:#33270f; --key:#6cb8e6; --key-soft:#142a39; --warn:#f08a7e; --warn-soft:#3a1d1a; color-scheme:dark}}
+  --bg:#0e1719;--surface:#152225;--fg:#e2ecea;--muted:#93a8a6;--line:#26383b;--accent:#4cc4b8;--accent-soft:#12302d;--key:#a3a8ff;--key-soft:#1d2140;--warn:#ff86b6;--warn-soft:#3a1828;--on-accent:#06201d; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#11161b; --surface:#182029; --fg:#e4e9ee; --muted:#9aa8b5; --line:#2a3540;
-  --accent:#f0a83a; --accent-soft:#33270f; --key:#6cb8e6; --key-soft:#142a39; --warn:#f08a7e; --warn-soft:#3a1d1a; color-scheme:dark}
+  --bg:#0e1719;--surface:#152225;--fg:#e2ecea;--muted:#93a8a6;--line:#26383b;--accent:#4cc4b8;--accent-soft:#12302d;--key:#a3a8ff;--key-soft:#1d2140;--warn:#ff86b6;--warn-soft:#3a1828;--on-accent:#06201d; color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
 .wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 80px}
@@ -65,7 +62,7 @@ pre.mermaid{margin:0;background:transparent;text-align:center}
 .overall .bar{flex:1}
 .btn{font:600 .9rem var(--f-body);padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
 .btn:hover{border-color:var(--accent)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#1b1205}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .btn.good{border-color:#2e8b57;color:#2e8b57}
 .btn.bad{border-color:var(--warn);color:var(--warn)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
