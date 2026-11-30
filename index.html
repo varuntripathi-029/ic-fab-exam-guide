@@ -1420,8 +1420,7 @@ function railUpdate(){
   document.getElementById("pill-stage").textContent=stName;
   document.getElementById("pill-topic").textContent=cur.label;
 }
-let railTick=false;
-addEventListener("scroll",()=>{if(!railTick){railTick=true;requestAnimationFrame(()=>{railTick=false;railUpdate()})}},{passive:true});
+addEventListener("scroll",railUpdate,{passive:true});
 addEventListener("resize",()=>{lastKey="";railUpdate()});
 tabs.forEach(b=>b.addEventListener("click",()=>requestAnimationFrame(()=>{lastKey="";railUpdate()})));
 syncDone();
