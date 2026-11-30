@@ -1,0 +1,1888 @@
+{
+ "title": "IC Fab Exam Crash Guide",
+ "eyebrow": "ECL 340 · IC Fabrication · exam prep",
+ "lead": "Chapter by chapter, in the same order as your PDFs. Each chapter has the <b>one idea to think with</b>, the facts you must know, a simple flowchart, and the traps examiners love. Mission: walk into the exam with unreal aura and mog the paper so hard the examiner asks for your autograph. No cap.",
+ "toc": [
+  {
+   "id": "plan",
+   "label": "16h plan"
+  },
+  {
+   "id": "big",
+   "label": "Big picture"
+  },
+  {
+   "id": "c0",
+   "label": "Ch0"
+  },
+  {
+   "id": "c1",
+   "label": "Ch1"
+  },
+  {
+   "id": "c2",
+   "label": "Ch2"
+  },
+  {
+   "id": "c3",
+   "label": "Ch3 Dep"
+  },
+  {
+   "id": "c31",
+   "label": "3.1 Litho"
+  },
+  {
+   "id": "c32",
+   "label": "3.2 Etch"
+  },
+  {
+   "id": "c33",
+   "label": "3.3 Metal"
+  },
+  {
+   "id": "c34",
+   "label": "3.4 NextGen"
+  },
+  {
+   "id": "c4",
+   "label": "Ch4 nMOS/CMOS"
+  },
+  {
+   "id": "c5",
+   "label": "Ch5 Pkg"
+  },
+  {
+   "id": "last",
+   "label": "Last hour"
+  }
+ ],
+ "sections": [
+  {
+   "id": "plan",
+   "meta": "",
+   "title": "Your 16 hours",
+   "blocks": [
+    {
+     "type": "html",
+     "html": "<p>Sixteen hours. Most people waste that on reels. You're about to turn it into a grade. Time follows the syllabus weight (lectures per module) and how often a topic gives long answers. For each block: read the guide section first (about 20% of the time), then skim the matching PDF slides, then say the flowchart out loud without looking.</p>\n<div class=\"tbl\"><table class=\"plan\">\n<tr><th>Block</th><th>What</th><th>Time</th></tr>\n<tr><td>1</td><td>Ch0 + Ch1: classification, design flow, crystals, defects, CZ/FZ, wafers</td><td>1.5 h</td></tr>\n<tr><td>2</td><td>Ch2: cleanroom, RCA clean, epitaxy, oxidation, diffusion, ion implantation <b>(biggest chapter)</b></td><td>3 h</td></tr>\n<tr><td>3</td><td>Ch3 Deposition: evaporation, sputtering, CVD types, film stress</td><td>1.5 h</td></tr>\n<tr><td>4</td><td>3.1 Lithography (3-1-4 PDF is just its first 4 slides)</td><td>1.5 h</td></tr>\n<tr><td>5</td><td>3.2 Etching</td><td>1.5 h</td></tr>\n<tr><td>6</td><td>3.3 Metallization</td><td>0.75 h</td></tr>\n<tr><td>7</td><td>3.4 + 3.4.1 Next-gen technologies</td><td>1.25 h</td></tr>\n<tr><td>8</td><td>Ch4 + 4.1 nMOS and CMOS process flow <b>(draw it!)</b></td><td>2.5 h</td></tr>\n<tr><td>9</td><td>Ch5 + 5.1 Packaging</td><td>1.5 h</td></tr>\n<tr><td>10</td><td>Last hour list + redraw every flowchart from memory</td><td>1 h</td></tr>\n</table></div>"
+    }
+   ]
+  },
+  {
+   "id": "big",
+   "meta": "Read this first · 5 min",
+   "title": "The whole course in one picture",
+   "blocks": [
+    {
+     "type": "html",
+     "html": "<p>Every chapter is one box in this chain. When you get a question, first place it in this chain. Then you already know what comes before and after it, and why it exists.</p>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\n  A[\"Sand → pure Si<br>CZ / FZ crystal\"] --> B[\"Wafer<br>slice + polish\"]\n  B --> C[\"Clean<br>RCA\"]\n  C --> D[\"Add layers<br>oxidation · epitaxy · CVD · sputter\"]\n  D --> E[\"Pattern<br>lithography\"]\n  E --> F[\"Remove<br>etching\"]\n  F --> G[\"Dope<br>diffusion · implant\"]\n  G --> H[\"Wire up<br>metallization\"]\n  H --> I[\"Cut + package<br>dicing · bonding · BGA\"]\n  E -.repeat per mask.-> D"
+    },
+    {
+     "type": "think",
+     "label": "Sigma mindset (the pro way)",
+     "html": "chip making is just a loop of <b>add a layer → draw a pattern on it → remove what you don't want → change the silicon (dope)</b>, repeated once for every mask. Every process in this course is either \"add\", \"pattern\", \"remove\" or \"dope\". Every comparison question (wet vs dry, evaporation vs sputter, diffusion vs implant) has the same answer pattern: <b>control vs cost vs damage vs temperature</b>."
+    }
+   ]
+  },
+  {
+   "id": "c0",
+   "meta": "Chapter 0 · Introduction · 15 min",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "type": "think",
+     "label": "Giga-chad mindset",
+     "html": "the whole history is about doing the same job with smaller, cooler, cheaper switches."
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\n  V[\"Vacuum tube<br>1904\"] --> B[\"BJT<br>1948\"] --> M[\"MOSFET<br>1959\"] --> I[\"Monolithic IC<br>1961\"] --> C[\"CMOS<br>1965\"]"
+    },
+    {
+     "type": "html",
+     "html": "<ul>\n<li><b>Moore's law</b>: the number of transistors per chip <b>doubles every 18–24 months</b>.</li>\n<li>Current technology is the <b>3–10 nm node</b>, using up to <b>450 mm (≈18\")</b> wafers. <span class=\"kw\">node</span> = the technology generation.</li>\n<li>Scale example: a vacuum tube is 5×5×10 cm, 50 W and 100 g for one switch. A 128 GB (1 Tbit) memory card is 2.4×3.2×0.21 cm, about 2 g and 2.7–3.6 V.</li>\n<li>Syllabus: M1 IC technology + crystal growth (9 lectures), M2 processing steps (7), M3 deposition/etch/litho/metal/next-gen (9), M4 NMOS/CMOS flow (8), M5 packaging (7).</li>\n</ul>"
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "meta": "Chapter 1 · Intro to IC technology · 75 min",
+   "title": "IC technology, crystals and wafers",
+   "blocks": [
+    {
+     "type": "think",
+     "label": "Giga-chad mindset",
+     "html": "a transistor only works in a <b>perfect, pure, single crystal</b>. So this chapter answers three things: why silicon, what \"perfect crystal\" means (and its defects), and how we grow one (CZ/FZ) and cut it into wafers."
+    },
+    {
+     "type": "html",
+     "html": "<h3>1. IC classification (4 ways)</h3>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart TD\n  IC[IC classification] --> A[By active device]\n  IC --> B[By application]\n  IC --> C[By technology]\n  IC --> D[By level of integration]\n  A --> A1[\"Bipolar · Unipolar (MOS)\"]\n  B --> B1[\"Analog/linear · Digital/non-linear · Mixed signal\"]\n  C --> C1[\"Monolithic · Hybrid\"]\n  D --> D1[\"SSI → MSI → LSI → VLSI → ULSI\"]"
+    },
+    {
+     "type": "html",
+     "html": "<div class=\"tbl\"><table>\n<tr><th>Monolithic IC</th><th>Hybrid IC</th></tr>\n<tr><td>Made on a <b>single chip</b>: series of steps on a wafer, then diced</td><td>Several separate chips <b>interconnected on a substrate</b> (ceramic, thick/thin film), epoxy coated</td></tr>\n<tr><td>Si, GaAs</td><td>Devices of Si, GaAs, InP on a ceramic substrate</td></tr>\n<tr><td>Smaller; good at high frequency</td><td>Larger; parasitics limit performance</td></tr>\n<tr><td>e.g. logic gates</td><td>e.g. Gunn diode, IMPATT diode</td></tr>\n</table></div>\n\n<h3>2. IC design → fab flow</h3>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\n  S[\"System spec<br>feasibility, die size\"] --> AR[Architecture] --> L[\"Logic design<br>simulate\"] --> CD[\"Circuit design<br>synthesis, DFT, ATPG\"] --> PD[\"Physical design<br>floorplan, place & route\"]\n  PD --> V[\"Verify & sign-off<br>static timing\"] --> MD[\"Mask data prep<br>tape-out, reticle\"] --> WF[Wafer fab] --> PK[Packaging] --> T[\"Die testing\"] --> DP[\"Deployment<br>yield, failure analysis\"]"
+    },
+    {
+     "type": "html",
+     "html": "<p>Fab process circle on the slide: <b>wafer preparation → oxidation → diffusion → ion implantation → CVD → photolithography → metallization → packaging</b>.</p>\n\n<h3>3. Why silicon?</h3>\n<ul>\n<li>Most abundant (silica, silicates), cheap and easy to process.</li>\n<li>Bandgap <b>1.1 eV</b>, so it works up to about 150 °C.</li>\n<li><b>SiO₂ can be grown thermally on Si</b> and is stable. This is the killer reason: a free, perfect insulator and mask.</li>\n<li>Intrinsic resistivity is high: <b>2.3×10⁵ Ω·cm</b>.</li>\n</ul>\n<div class=\"tbl\"><table>\n<tr><th></th><th>Si</th><th>Ge</th></tr>\n<tr><td>Bandgap</td><td>1.1 eV</td><td>0.65 eV</td></tr>\n<tr><td>Max operating temp</td><td>150 °C</td><td>100 °C</td></tr>\n<tr><td>Intrinsic resistivity</td><td>2.3×10⁵ Ω·cm</td><td>47 Ω·cm</td></tr>\n<tr><td>Oxide</td><td>SiO₂ stable</td><td>GeO₂ unstable and water soluble</td></tr>\n<tr><td>Cost</td><td>cheap</td><td>costly</td></tr>\n</table></div>\n<p><b>Wafer specs you buy by</b>: diameter, thickness, flatness, mechanical defects (scratches, dislocations), electrical (n/p type, dopant, resistivity), impurity level (O and C).</p>\n\n<h3>4. Crystal structure</h3>\n<ul>\n<li><b>Amorphous</b>: atoms random, no order (glass, wax, Styrofoam). Shatters.</li>\n<li><b>Polycrystalline</b>: many small single-crystal <b>grains</b> stuck together. Order inside each grain only. Breaks along <b>grain boundaries</b>.</li>\n<li><b>Single crystal</b>: one giant grain with long-range order. Very strong, cleaves along flat planes. This is what we need.</li>\n<li>Si has the <b>diamond</b> structure. GaAs has the <b>zinc blende</b> structure (a = lattice constant).</li>\n</ul>\n\n<h3>5. Crystal defects (classify by dimension)</h3>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart TD\n  D[Crystal defects] --> P[\"Point (0-D)\"]\n  D --> L[\"Line (1-D)\"]\n  D --> S[\"Surface / area (2-D)\"]\n  D --> V[\"Volume (3-D)\"]\n  P --> P1[\"Vacancy · Interstitial · Substitutional · Schottky · Frenkel\"]\n  L --> L1[\"Edge dislocation · Screw dislocation\"]\n  S --> S1[\"Grain boundary · Twin boundary\"]\n  V --> V1[\"Void · Crack\"]"
+    },
+    {
+     "type": "html",
+     "html": "<div class=\"tbl\"><table>\n<tr><th>Schottky defect</th><th>Frenkel defect</th></tr>\n<tr><td>Equal numbers of cations <b>and</b> anions missing (pairs of vacancies)</td><td>An ion (usually a cation) <b>leaves its site and sits in an interstitial site</b> (vacancy + interstitial)</td></tr>\n<tr><td>Density <b>decreases</b></td><td>Density <b>unchanged</b></td></tr>\n</table></div>\n<ul>\n<li><b>Edge dislocation</b> = an extra half-row of atoms. <b>Screw dislocation</b> = the lattice is sheared around a line (spiral).</li>\n<li><b>Twinning</b>: stress shifts atoms so one region becomes a mirror image across a twin boundary.</li>\n<li>Volume defects such as cracks come from small electrostatic mismatch between stacking layers during growth.</li>\n</ul>"
+    },
+    {
+     "type": "trap",
+     "label": "Don't get cooked",
+     "html": "the slide literally says \"volume defects are 2D defects\". Write the standard answer (volume = 3-D) but if it's MCQ from the slide, remember the slide's wording."
+    },
+    {
+     "type": "html",
+     "html": "<h3>6. Miller indices (notation only)</h3>\n<div class=\"tbl\"><table>\n<tr><th>Notation</th><th>Means</th></tr>\n<tr><td><code>[hkl]</code></td><td>one specific <b>direction</b></td></tr>\n<tr><td><code>(hkl)</code></td><td>one specific <b>plane</b>, perpendicular to [hkl]</td></tr>\n<tr><td><code>&lt;hkl&gt;</code></td><td>family of directions, e.g. &lt;100&gt; = [100], [010], [001]</td></tr>\n<tr><td><code>{hkl}</code></td><td>family of planes</td></tr>\n</table></div>\n<p>Why orientation matters: KOH etch rate, electrical properties and mechanical bending all depend on which plane faces the surface. MOS uses (100).</p>\n\n<h3>7. Growing the crystal: CZ method</h3>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\n  a[\"Poly-Si chunks + dopant<br>in quartz crucible\"] --> b[\"Melt<br>(heater, inert gas)\"] --> c[\"Dip seed crystal<br>(sets orientation)\"] --> d[\"Pull up slowly<br>while rotating<br>(seed and crucible opposite)\"] --> e[\"Neck → shoulder → body\"] --> f[\"Taper tail,<br>lift out, cool\"] --> g[Ingot]"
+    },
+    {
+     "type": "html",
+     "html": "<ul>\n<li>The <b>seed</b> decides the crystal orientation. <b>Pull rate and rotation</b> decide the diameter.</li>\n<li>Liquid encapsulant (LEC) is a layer on top of the melt; it is used for compound semiconductors like GaAs to stop the volatile element escaping.</li>\n<li>Oxygen comes from the quartz crucible, so CZ silicon has more O and C.</li>\n</ul>\n<h3>Float zone (FZ)</h3>\n<p>A poly-Si rod is held vertically. An <b>RF coil</b> melts a small zone that moves along the rod from the seed end. Impurities stay in the melt and get swept to one end. <b>No crucible</b>, so the result is ultra pure.</p>\n<div class=\"tbl\"><table>\n<tr><th></th><th>Float zone</th><th>Czochralski</th></tr>\n<tr><td>Purity</td><td>Very high, very low O and C</td><td>Lower: O from crucible, plus C</td></tr>\n<tr><td>Setup</td><td>Crucible-free, RF coil, inert gas</td><td>Quartz crucible holding melt</td></tr>\n<tr><td>Wafer size</td><td>&lt;150 mm (surface tension limit)</td><td>200–300 mm</td></tr>\n<tr><td>Cost</td><td>Expensive, slow</td><td>Cheap, fast, industry workhorse</td></tr>\n<tr><td>Resistivity</td><td>Very high (good for power)</td><td>Lower, tunable</td></tr>\n<tr><td>Use</td><td>High-power devices, radiation sensors, precision</td><td>Standard ICs, computer chips, solar cells</td></tr>\n</table></div>\n\n<h3>8. Ingot → wafer</h3>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\n  I[\"Ingot<br>25–450 mm dia,<br>metres long\"] --> G[Grind to perfect cylinder] --> F[\"Grind flats / notch\"] --> S[\"Slice<br>diamond-coated wire\"] --> P[\"Lap + polish\"] --> W[\"Wafer = substrate\"]"
+    },
+    {
+     "type": "html",
+     "html": "<p>Wafer sizes: 2\" (~275 µm, proof of concept) · 4\" (~525 µm, university R&amp;D) · 6\" (~675 µm) · 8\" (~725 µm, CMOS/MEMS) · 12\" = 300 mm (~775 µm, high-volume logic/memory) · 450 mm (~825 µm, research). <b>Bigger wafer → thicker</b>, so it doesn't sag or break.</p>\n<h3>Wafer flats (tell type + orientation by looking)</h3>\n<div class=\"tbl\"><table>\n<tr><th>Wafer</th><th>Secondary flat vs primary</th></tr>\n<tr><td>{111} p-type</td><td>none (primary only)</td></tr>\n<tr><td>{111} n-type</td><td>45°</td></tr>\n<tr><td>{100} p-type</td><td>90°</td></tr>\n<tr><td>{100} n-type</td><td>180° (opposite)</td></tr>\n</table></div>\n<p class=\"mono\" style=\"color:var(--muted)\">Memory: \"p111 = plain, n111 = 45, p100 = 90, n100 = 180\". The angles grow as you go down the list.</p>"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "meta": "Chapter 2 · Clean room, cleaning, epitaxy, oxidation, doping · 3 h",
+   "title": "Clean room and doping",
+   "blocks": [
+    {
+     "type": "think",
+     "label": "Giga-chad mindset",
+     "html": "features are smaller than dust, so <b>one particle = one dead chip</b>. Step 1 is keeping dirt away (clean room). Step 2 is removing what's already on the wafer (RCA clean). Then we build: grow crystal layers (epitaxy), grow oxide (oxidation), and put dopants in (diffusion / implantation)."
+    },
+    {
+     "type": "html",
+     "html": "<h3>A. Clean room</h3>\n<ul>\n<li>Definition: an area designed to <b>reduce contamination</b> by controlling air, temperature, humidity, water, gases, chemicals, lighting and equipment.</li>\n<li>Air goes through <b>HEPA</b> filters: <b>99.99% at 0.3 µm</b>. Layout keeps particle sources out of the filtered air stream.</li>\n<li>Contamination sources: <b>people ~75%</b>, ventilation ~15%, room structure ~5%, equipment ~5%.</li>\n<li>Four contamination types: <b>particulate</b> (dust, skin, hair, makeup), <b>chemical</b> (oil, metal ions, perfume), <b>biological</b> (bacteria, fungus), <b>radiation</b> (UV).</li>\n<li>Numbers: the eye sees 50 µm; a hair is 100 µm. A 10 µm particle falls 1 m in 33 s, but a 1 µm particle takes 48 min (it floats). A gowned human standing still sheds over 10⁵ particles/min; walking, over 10⁶.</li>\n<li>Standards: <b>ISO 14644</b>, GMP, DIN, WHO, BS5295, JIS B9920.</li>\n</ul>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\n  CC[Contamination control] --> P[Personnel]\n  CC --> E[Environment]\n  P --> P1[Dress code]\n  P --> P2[Personal hygiene]\n  P --> P3[Gowning]\n  P --> P4[Entry and exit]\n  E --> E1[Materials and supplies]\n  E --> E2[Cleaning and maintenance]\n  E --> E3[Atmosphere]"
+    },
+    {
+     "type": "html",
+     "html": "<p><b>Gowning order (top → down so nothing falls on clean parts):</b> hair cover → hood → shoe covers → coverall → gloves → face mask → safety glasses.</p>\n<ul>\n<li>Reusable: coverall, hood, knee-high booties, safety glasses. Throw away: hair nets, beard covers, blue shoe covers, gloves, face mask.</li>\n<li>Rules: no shorts, sandals, jewellery or cosmetics; shower daily; no smoking or gum. Enter one at a time, move slowly. No pencils or erasers. Paper goes in plastic sleeves. Never cut cleanroom wipers.</li>\n</ul>\n\n<h3>B. Wafer cleaning</h3>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\n  A[Chemical clean] --> B[DI water rinse] --> C[N2 dry] --> D[\"Bake<br>(if needed)\"]"
+    },
+    {
+     "type": "html",
+     "html": "<div class=\"tbl\"><table>\n<tr><th>Contaminant</th><th>Comes from</th><th>Does</th><th>Remove with</th></tr>\n<tr><td>Particles</td><td>equipment, air, gas, DI water, chemicals</td><td>low breakdown, low yield</td><td>N₂ gun, scrubbers, high-pressure DI water</td></tr>\n<tr><td>Metal</td><td>RIE, chemicals, implantation</td><td>junction leakage, lower minority-carrier lifetime</td><td>wet clean: dilute HF + H₂O₂ + SC1 and SC2</td></tr>\n<tr><td>Organic</td><td>photoresist (main), vapour, fingerprints</td><td>changes oxidation rate, micro-masking in RIE</td><td>acetone + IPA</td></tr>\n<tr><td>Micro-roughness</td><td>starting wafer, SC1 (NH₄OH etches)</td><td>low oxide breakdown, low mobility</td><td>less NH₄OH/temp/time; use SPM and SC2</td></tr>\n<tr><td>Native oxide</td><td>air moisture, DI rinse</td><td>bad gate oxide and epi, high contact resistance</td><td>short time between steps, HF etch, piranha</td></tr>\n</table></div>\n<h3>RCA clean (RCA = Radio Corporation of America, 1965)</h3>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\n  S1[\"SC1 = APM<br>NH4OH : H2O2 : H2O<br>1:1:5 to 1:2:7<br>75–80 °C, 10 min<br>→ organics + particles\"] --> HF[\"Oxide strip (optional)<br>HF 1:50 or 1:100<br>25 °C, ~15 s<br>→ thin oxide\"] --> S2[\"SC2 = HPM<br>HCl : H2O2 : H2O<br>1:1:6 to 1:2:8<br>75–80 °C, 10 min<br>→ metal ions (Au, Fe, Cu)\"]"
+    },
+    {
+     "type": "html",
+     "html": "<ul>\n<li><b>Logic</b>: H₂O₂ oxidises everything. The base (NH₄OH) lifts organics and particles. HF removes the oxide that formed. The acid (HCl) turns metals into soluble chlorides.</li>\n<li><b>Piranha (SPM)</b>: H₂SO₄ : H₂O₂ = 3:1 or 4:1, very exothermic (wait 5–10 min before dipping), 10–12 min. Removes heavy organics and <b>photoresist</b>.</li>\n<li>Safety: <b>add acid/base to water, never water to acid</b>.</li>\n<li>Techniques: <b>immersion</b> (simple, but uses lots of chemicals, can recontaminate, can't reach deep features); <b>spray</b> (less chemical, cleaner, pressure reaches small holes, spray and rinse in one station); <b>dry</b> (UV/ozone, plasma or thermal; avoids wet particles). Always finish with a DI water rinse.</li>\n</ul>\n\n<h3>C. Epitaxy</h3>\n<p><b>Epi = upon, taxis = ordered.</b> Growing a thin <b>single-crystal layer on a single-crystal substrate</b>. The substrate acts as the seed.</p>\n<ul>\n<li><b>Homoepitaxy</b>: same material (Si on Si). <b>Heteroepitaxy</b>: different material (Si on sapphire).</li>\n<li><b>Why use it</b>: (1) doping profiles you can't get with diffusion or implant, e.g. a <b>lightly doped layer on a heavily doped substrate</b>; (2) layer properties can differ from the bulk; (3) oxygen-free, low-carbon layer; (4) better <b>alpha-particle soft-error</b> immunity in DRAM; (5) <b>reduces CMOS latch-up</b> (p⁻ epi on p⁺ substrate); (6) buried layer for BJTs; (7) III-V devices: HBT, LED, laser.</li>\n<li><b>Latch-up</b>: parasitic pnpn (two bipolar transistors) in CMOS turns on and creates a regenerative low-resistance path from VDD to GND. Epi on a heavy substrate shunts it.</li>\n</ul>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart TD\n  E[Epitaxy techniques] --> C[\"CVD<br>gas reacts on hot wafer\"]\n  E --> M[\"MBE<br>atom beams in UHV\"]\n  E --> L[\"LPE<br>precipitate from liquid\"]\n  E --> S[\"Solid-phase regrowth<br>anneal amorphous layer\"]"
+    },
+    {
+     "type": "html",
+     "html": "<div class=\"tbl\"><table>\n<tr><th>Technique</th><th>Key facts</th></tr>\n<tr><td><b>CVD</b></td><td>Wafer on heated holder → gases flow in → react on hot surface → solid film + gas by-products. SiH₄ → SiH₂ + 2H, then SiH₂ → Si + H₂. SiCl₄ + 2H₂ ⇌ Si + 4HCl. <b>Reactions are reversible</b>, so under some conditions you <b>etch instead of deposit</b>. Types: APCVD, LPCVD, PECVD, LECVD.</td></tr>\n<tr><td><b>MBE</b></td><td><b>Ultra-high vacuum</b>; source heated in an <b>effusion (Knudsen) cell</b>; long mean free path, so atoms travel as a straight \"beam\". PBN crucibles (stable to 1400 °C); Mo/Ta shutters; substrate ~600 °C (GaAs ~550 °C). Slow: <b>~1 monolayer/s</b>. Shutters switch in fractions of a second, giving <b>atomic-layer control</b> (quantum wells, quantum dots). In-situ monitoring with <b>RHEED</b>; mass spectrometer checks residual gas; cryo-shroud pumps. Lattice mismatch must be ≤ ~10%.</td></tr>\n<tr><td><b>LPE</b></td><td>Grows from a cooling liquid solution, mainly for compound semiconductors (GaAs). <b>Tipping furnace</b>: substrate at one end of a graphite boat and solution at the other, inside a quartz tube; cool slowly, tip so the solution covers the substrate, then tip back. Very <b>long minority-carrier lifetime → LEDs</b>.</td></tr>\n<tr><td><b>Solid-phase</b></td><td>A heavy implant makes the surface amorphous. <b>Anneal above 600 °C</b> and it recrystallises from the crystal interface up toward the surface.</td></tr>\n</table></div>\n\n<h3>D. Thermal oxidation</h3>\n<ul>\n<li>Si + O → SiO₂. It happens even at room temperature, giving a <b>native oxide of about 2 nm</b>.</li>\n<li>For thick oxide, O must <b>diffuse through the oxide already grown</b>, so we heat to <b>800–1200 °C</b> in a quartz furnace.</li>\n<li>It consumes silicon: <b>Si used ≈ 0.45 × oxide thickness</b>. About 45% of the oxide sits below the original surface.</li>\n</ul>\n<div class=\"tbl\"><table>\n<tr><th>Dry: Si + O₂ → SiO₂</th><th>Wet: Si + 2H₂O → SiO₂ + 2H₂</th></tr>\n<tr><td>Slow</td><td>Fast (H₂O diffuses faster and is more soluble in SiO₂)</td></tr>\n<tr><td>Denser, <b>higher breakdown voltage</b>: used for <b>gate oxide</b></td><td>Trapped OH⁻ weakens it, lower breakdown, more dopant diffusion: used for <b>thick field oxide</b></td></tr>\n<tr><td></td><td>Water impurities are fixed by <b>pyrogenic steam</b> (burn H₂ + O₂ to make ultra-pure water)</td></tr>\n</table></div>\n<p><b>Deal–Grove model:</b> <code>t_ox² + A·t_ox = B·(t + τ)</code>. A and B depend on temperature, orientation and wet/dry. Valid for 700–1300 °C, 0.2–1 atm, 0.03–2 µm. τ corrects for fast initial growth, because the model is wrong below ~20–30 nm. Thin oxide: <code>t_ox ≈ (B/A)·t</code> (linear, reaction-limited). Thick oxide: <code>t_ox² ≈ B·t</code> (parabolic, diffusion-limited). In practice you read from charts.</p>\n\n<h3>E. Doping: diffusion vs ion implantation</h3>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\n  O[\"Grow oxide mask<br>+ open window\"] --> PD[\"Predeposition<br>high dopant conc. at surface\"] --> DI[\"Drive-in<br>1000–1200 °C<br>push to depth\"]"
+    },
+    {
+     "type": "html",
+     "html": "<ul>\n<li>Predep sources: <b>solid</b> (B or P puck, spin-on glass) · <b>liquid</b> (<b>POCl₃</b> \"pockle\", <b>BBr₃</b>; N₂ bubbled through) · <b>gas</b> (<b>AsH₃</b> arsine, <b>PH₃</b> phosphine, <b>B₂H₆</b> diborane; lethal at &lt;1 ppm).</li>\n</ul>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\n  S[Ion source] --> A[\"Accelerate<br>10–200 keV\"] --> M[\"Mass separation<br>magnet picks one ion\"] --> B[\"Beam sweep / focus\"] --> T[\"Wafer target<br>vacuum 1e-5 to 1e-7 torr\"] --> AN[\"Anneal<br>activate dopant + repair damage\"]"
+    },
+    {
+     "type": "html",
+     "html": "<div class=\"tbl\"><table>\n<tr><th></th><th>Diffusion</th><th>Ion implantation</th></tr>\n<tr><td>Peak concentration</td><td><b>at the surface</b>, spreads ~2√(Dt)</td><td><b>below the surface</b> at depth R<sub>p</sub> (projected range), spread ΔR<sub>p</sub> (Gaussian)</td></tr>\n<tr><td>Control</td><td>poor</td><td><b>±1%</b>, 10¹¹–10¹⁸ cm⁻³, precise V<sub>T</sub> control</td></tr>\n<tr><td>Temperature</td><td>high (1000–1200 °C)</td><td>low, so <b>photoresist can be the mask</b> (keep &lt;120 °C)</td></tr>\n<tr><td>Lattice damage</td><td>none</td><td><b>yes</b>, needs anneal</td></tr>\n<tr><td>Depth</td><td>good for <b>deep</b> junctions</td><td>very deep and very shallow not possible</td></tr>\n<tr><td>Throughput</td><td>~200 wafers per furnace</td><td>1 wafer at a time</td></tr>\n</table></div>"
+    },
+    {
+     "type": "trap",
+     "label": "Don't get cooked",
+     "html": "\"Diffusion peak is at the surface; implant peak is inside\" is a favourite one-liner and diagram question. Also: implantation is the <b>dominant</b> method today, but diffusion is still needed for <b>deep</b> doping."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "meta": "Chapter 3 · Deposition · 90 min",
+   "title": "Deposition (PVD and CVD)",
+   "blocks": [
+    {
+     "type": "think",
+     "label": "Giga-chad mindset",
+     "html": "two ways to put a film on a wafer. <b>PVD</b> physically moves atoms there (boil them off = evaporation, knock them off = sputtering). <b>CVD</b> lets a gas react on the hot wafer. Every comparison comes down to <b>step (sidewall) coverage, purity, temperature and what materials you can deposit</b>. Low pressure → long mean free path → atoms fly straight → shadowing."
+    },
+    {
+     "type": "flow",
+     "code": "flowchart TD\n  D[Thin-film deposition] --> PVD[\"PVD (physical)\"]\n  D --> CVD[\"CVD (chemical)\"]\n  PVD --> EV[\"Thermal evaporation<br>resistive · e-beam\"]\n  PVD --> SP[\"Sputtering<br>DC · RF · bias · magnetron · reactive\"]\n  CVD --> AP[APCVD]\n  CVD --> LP[LPCVD]\n  CVD --> PE[PECVD]\n  CVD --> LE[Laser CVD]"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Thermal evaporation</h3>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\n  a[\"Charge + wafers<br>in vacuum ≤1e-6 torr\"] --> b[Heat charge until it evaporates] --> c[\"Atoms fly in straight lines<br>(mean free path >> chamber)\"] --> d[Condense on cold wafer]"
+    },
+    {
+     "type": "html",
+     "html": "<ul>\n<li>Thickness ∝ cosθ / r² (point source). For a planar source: cosφ·cosθ / r². The spot directly above the source gets the most.</li>\n<li><b>Poor sidewall coverage</b> (shadowing) is bad for vias and metal lines but <b>good for lift-off</b>. Fix it by <b>rotating (planetary holder)</b> and <b>heating</b> the substrate (more surface diffusion).</li>\n<li><b>Resistive heating</b>: W/Mo/Ta coil or boat; cheap; the boat must melt higher than the charge and not react with it.</li>\n<li><b>E-beam</b>: water-cooled crucible, magnetically steered beam, only the centre melts → <b>very pure</b>. But it emits <b>X-rays that damage MOS</b> devices.</li>\n<li><b>Alloys are hard</b>: each element has a different vapour pressure (TiW is impossible: Ti ~1 torr vs W 3×10⁻⁸ torr at 2500 °C). Use <b>co-evaporation</b> (separate sources), which is hard to control.</li>\n</ul>\n\n<h3>Sputtering</h3>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\n  a[\"Ar gas<br>1–100 mtorr\"] --> b[Plasma ignites] --> c[\"Ar+ accelerated to target<br>(cathode, negative)\"] --> d[\"Momentum transfer knocks<br>target atoms out\"] --> e[\"Atoms land on wafer<br><10 cm away\"]"
+    },
+    {
+     "type": "html",
+     "html": "<ul>\n<li><b>DC</b> works for metals only. An insulating target charges up positive and the process stops.</li>\n<li><b>RF (13.56 MHz)</b> for insulators like SiO₂: only electrons follow the RF, so each electrode self-biases negative. The <b>smaller electrode (target)</b> gets the larger voltage (100s–1000s V vs 10s V at the substrate), so the target sputters and the wafer receives. Needs an <b>impedance matching network</b>.</li>\n<li><b>Bias sputtering</b>: small negative bias on the wafer (−50 to −300 V vs target −300 to −2000 V). It re-sputters weak material and improves via fill. <b>Sputter etch</b>: no target voltage, so you just clean the wafer (removes native oxide but can damage the top 40–110 Å).</li>\n<li><b>Magnetron</b>: magnetic field (F = qv×B) traps secondary electrons near the target → more ionisation → <b>faster deposition</b>. Drawback: <b>uneven target erosion</b> (racetrack groove).</li>\n<li><b>Reactive sputtering</b>: add a gas to make compounds. Si + O₂ → SiO₂; Ti + N₂ → <b>TiN</b> (diffusion barrier between Al and Si; gold colour on drill bits).</li>\n</ul>\n<div class=\"tbl\"><table>\n<tr><th>Why sputtering beats evaporation</th></tr>\n<tr><td>1. Almost <b>any material</b>: metals, alloys (composition kept), dielectrics, ceramics, polymers</td></tr>\n<tr><td>2. <b>Better step coverage</b>: mean free path &lt; target–wafer gap so atoms arrive at many angles; the target is as large as the wafer; sputtered atoms have ~10s eV vs ~0.1 eV, so they are more mobile on the surface</td></tr>\n<tr><td>3. Reactive sputtering makes compounds</td></tr>\n<tr><td>4. Many knobs (pressure, power, DC/RF, heating, bias) to tune the film</td></tr>\n</table></div>\n\n<h3>CVD family</h3>\n<p>Process: wafers on a heated holder → gases flow in → react at or near the hot surface → solid film + gaseous by-products. Used for SiO₂, Si₃N₄, doped glasses, poly-Si, W, Al, Cu, Ti, TiN barriers, epi Si and SiGe, silicides. Advantage: <b>good sidewall (conformal) coverage</b>. Problem: toxic or flammable gases.</p>\n<ul>\n<li><b>Homogeneous</b> reaction = in the gas above the wafer (\"gas-phase nucleation\"). Particles fall on the wafer, giving a rough film. <b>Bad.</b></li>\n<li><b>Heterogeneous</b> reaction = on the wafer surface. <b>Good.</b></li>\n</ul>\n<div class=\"tbl\"><table>\n<tr><th>Type</th><th>Pressure</th><th>Temp</th><th>Remember it as</th></tr>\n<tr><td><b>APCVD</b></td><td>760 torr</td><td>high</td><td>Simplest; epi Si, SiO₂. <b>Particles</b> from gas-phase nucleation, so rarely used now. Cold-wall reactor: graphite susceptor heated by <b>RF induction</b>, SiCl₄ source</td></tr>\n<tr><td><b>LPCVD</b></td><td>mtorr–5 torr</td><td>450–650 °C</td><td>Long mean free path → less gas-phase nucleation → smooth, uniform films. D ∝ 1/P. So uniform you can <b>stack wafers vertically in big batches</b></td></tr>\n<tr><td><b>PECVD</b></td><td>0.1–5 torr</td><td><b>200–350 °C</b></td><td>RF plasma supplies the reaction energy, so it is <b>low temperature</b>: use it <b>after Al</b> (Al melts at 660 °C, so later steps must stay &lt;450 °C). Films are amorphous or poly. Tune stress. Grade the refractive index from SiO₂ (1.46) to Si₃N₄ (2.05). Plasma UV can damage dielectrics</td></tr>\n<tr><td><b>Laser CVD</b></td><td>—</td><td>local</td><td>Localised deposition. (1) CO₂ laser (10 µm) heats a spot (hard to control). (2) UV laser (257 nm, doubled Ar) breaks up the gas without heating</td></tr>\n</table></div>\n\n<h3>Stress in thin films</h3>\n<ul>\n<li><b>Extrinsic (thermal)</b>: expansion mismatch. Si 2.6×10⁻⁶ /°C vs SiO₂ 5×10⁻⁷ /°C. On cooling, Si shrinks more, so <b>thermal oxide is compressive</b>. Most other films end up <b>tensile</b>.</li>\n<li><b>Intrinsic</b>: set by deposition conditions. Low-temp LPCVD SiO₂ is tensile, high-temp is compressive. Sputtered films are <b>compressive at low pressure (~1 mtorr)</b> and <b>tensile at high pressure (~10 mtorr)</b>.</li>\n<li>Range 10 MPa – 1 GPa. Effects: cracking, peeling, bent cantilevers, wrinkled membranes. Useful for thermal actuators.</li>\n</ul>"
+    }
+   ]
+  },
+  {
+   "id": "c31",
+   "meta": "Chapter 3.1 (and 3-1-4) · Lithography · 90 min",
+   "title": "Lithography",
+   "blocks": [
+    {
+     "type": "think",
+     "label": "Giga-chad mindset",
+     "html": "lithography is <b>photography on silicon</b>. The mask is the negative, the photoresist is the film, UV is the flash, and the developer is the darkroom. It is the most <b>complicated, expensive and critical</b> step. <b>Smaller wavelength → smaller features</b>, which explains the whole roadmap: g-line → i-line → KrF → ArF → EUV."
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\n  C[\"Clean + dehydrate<br>+ HMDS primer\"] --> S[\"Spin coat<br>2000–6000 rpm, 30–60 s<br>0.6–1 µm\"] --> SB[\"Soft bake<br>90–110 °C<br>remove solvent\"] --> AE[\"Align + expose<br>UV through mask\"] --> D[\"Develop<br>mild base, ±1 °C\"] --> HB[\"Hard bake<br>110–130 °C, 20 min\"] --> E[\"Etch / implant\"] --> R[\"Strip resist<br>acetone or O2 plasma\"]"
+    },
+    {
+     "type": "html",
+     "html": "<ul>\n<li>Mask = glass plate with a <b>chrome</b> pattern. Each layer has its own mask.</li>\n<li>Thickness ∝ 1/√rpm. Only ~1/3 of the solvent remains after spinning and ~5% after soft bake. <b>Edge bead</b> is a problem.</li>\n<li>Too hot or too long a hard bake makes the resist flow.</li>\n<li><b>Dose</b> (mJ/cm²) = intensity (mW/cm²) × time (s).</li>\n</ul>\n<h3>Light sources</h3>\n<div class=\"tbl\"><table>\n<tr><th>Source</th><th>λ</th></tr>\n<tr><td>Hg lamp g-line</td><td>436 nm</td></tr>\n<tr><td>Hg lamp i-line</td><td>365 nm</td></tr>\n<tr><td>KrF excimer laser (deep UV)</td><td>248 nm</td></tr>\n<tr><td>ArF excimer laser (deep UV)</td><td>193 nm</td></tr>\n<tr><td>EUV (tin plasma, see 3.4.1)</td><td>13.5 nm</td></tr>\n</table></div>\n<h3>Exposure methods</h3>\n<div class=\"tbl\"><table>\n<tr><th>Method</th><th>Gap</th><th>Resolution</th><th>Plus / minus</th></tr>\n<tr><td><b>Contact</b></td><td>0</td><td>&lt;0.1 µm</td><td>Cheapest, high resolution. But true contact is impossible (resist thickness, topography, dirt) and contact <b>damages mask and wafer</b></td></tr>\n<tr><td><b>Proximity</b></td><td>10–50 µm</td><td>2–3 µm</td><td>No damage, but the gap causes diffraction, so resolution is worse</td></tr>\n<tr><td><b>Projection</b> (stepper)</td><td>far, lenses</td><td>very high</td><td><b>Most used</b>. <b>5:1 or 10:1 reduction</b>, so the mask is bigger and cheaper and dirt or defects shrink too. The wafer is \"stepped\" field by field. Each field only has to be flat locally. Cost: expensive, lower throughput</td></tr>\n</table></div>\n<h3>Photoresist</h3>\n<p>Made of <b>resin</b> + <b>solvent</b> (sets viscosity) + <b>photoactive compound (PAC)</b>. UV breaks bonds and the resist chemically changes.</p>\n<div class=\"tbl\"><table>\n<tr><th>Positive resist</th><th>Negative resist</th></tr>\n<tr><td>Exposed area <b>dissolves</b> in developer. Pattern = copy of the mask</td><td>Exposed area <b>hardens / stays</b>. Pattern = inverse of the mask</td></tr>\n<tr><td>Poor adhesion to Si/SiO₂ (water film), so use <b>HMDS</b> adhesion promoter</td><td><b>Swelling</b> in developer limits resolution</td></tr>\n<tr><td>Diffraction: image is <b>inset</b> under the mask edge</td><td>Diffraction: image <b>extends</b> under the mask edge</td></tr>\n</table></div>\n<p>Problems: <b>diffraction/divergence</b> (light leaks under the mask edge, worse with over-exposure); <b>topography</b> (viscous resist isn't conformal, so it is over-exposed on steps and under-exposed beside them); <b>reflections</b> from the wafer and metal.</p>\n<h3>Next-generation lithography</h3>\n<div class=\"tbl\"><table>\n<tr><th>Method</th><th>How</th><th>Key points</th></tr>\n<tr><td><b>E-beam</b></td><td>Electrons from thermionic or field emission, 5–100 keV, focused and scanned (direct write, no mask)</td><td>λ &lt; 0.1 nm, resolution &lt;10 nm (limited by beam size and scattering). Huge depth of focus (&gt;10 µm). Needs vacuum, so it is <b>slow</b></td></tr>\n<tr><td><b>X-ray (XRL)</b></td><td>X-rays from e-beam on metal, laser plasma, or a <b>synchrotron</b> (brightest)</td><td>λ ~0.1 nm, limited by mask and optics. <b>Very high aspect ratio</b>: &gt;1 mm thick resist, used as moulds for electroplating (LIGA-style)</td></tr>\n<tr><td><b>Nano-imprint</b></td><td>Press a mould into resist. (A) heat-softened resist, then plasma etch the thin parts; (B) cure with UV</td><td>Simple idea, still experimental</td></tr>\n</table></div>"
+    }
+   ]
+  },
+  {
+   "id": "c32",
+   "meta": "Chapter 3.2 · Etching · 90 min",
+   "title": "Etching",
+   "blocks": [
+    {
+     "type": "think",
+     "label": "Giga-chad mindset",
+     "html": "etching copies the resist pattern into the layer below. You want it to go <b>down only (anisotropic)</b>, eat <b>only the target layer (selective)</b>, and stop on time. Chemistry gives selectivity but goes in all directions. Ion bombardment gives direction but no selectivity. <b>RIE mixes both</b>, and that's why it rules."
+    },
+    {
+     "type": "html",
+     "html": "<h3>Key terms</h3>\n<ul>\n<li><b>Undercut</b>: how far the etch goes sideways under the resist.</li>\n<li><b>Anisotropy</b>: <code>A = 1 − R<sub>lateral</sub>/R<sub>vertical</sub></code>. A = 1 is perfectly vertical; A = 0 is isotropic.</li>\n<li><b>Etch rate</b>: 10s–100s of nm/min. <b>Loading</b>: lots of exposed material → reactant used up → slower.</li>\n<li><b>Selectivity</b>: ratio of etch rates. Si:SiO₂ = 20:1 means Si etches 20× faster. Wet is very selective; dry is less.</li>\n<li>Use ~10% <b>over-etch</b>. Endpoint clues: colour change; Si is hydrophobic while SiO₂ is hydrophilic.</li>\n</ul>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart TD\n  E[Etching] --> W[\"Wet (liquid)<br>isotropic, very selective, cheap\"]\n  E --> D[\"Dry (plasma)\"]\n  D --> H[\"High-pressure plasma<br>100 mtorr–10 torr<br>chemical, isotropic, selective\"]\n  D --> R[\"RIE<br>1–100 mtorr<br>chemical + ions, tunable\"]\n  D --> I[\"Ion milling<br>0.01–1 mtorr, inert Ar<br>physical, anisotropic, not selective\"]\n  R --> DR[\"DRIE<br>cryogenic · Bosch\"]"
+    },
+    {
+     "type": "html",
+     "html": "<div class=\"tbl\"><table>\n<tr><th>Wet etching</th><th>Dry (plasma) etching</th></tr>\n<tr><td>Simple, cheap, very selective</td><td>Expensive tools, but many control knobs</td></tr>\n<tr><td>Isotropic, so poor below ~2 µm</td><td>Can be highly <b>anisotropic</b>; gas gets into tiny openings</td></tr>\n<tr><td>Particles, hard to control on big wafers, dangerous (HF), lots of chemical waste</td><td>Easy start/stop (plasma on/off), less waste. But ion damage, UV damage to dielectrics, lower selectivity, loading</td></tr>\n</table></div>\n<h3>Wet chemistry you must know</h3>\n<ul>\n<li><b>SiO₂ + 6HF → H₂SiF₆ + 2H₂O</b> (the product is water-soluble).</li>\n<li><b>BOE / BHF</b> = HF + <b>NH₄F</b> buffer (NH₄F → NH₃ + HF keeps HF strength constant and reduces resist lifting).</li>\n<li><b>HNA</b> (Si polish): HNO₃ oxidises Si to SiO₂, then HF dissolves it. Overall: Si + 6HF + HNO₃ → H₂SiF₆ + HNO₂ + H₂O + H₂.</li>\n<li><b>KOH</b>: (100) etches <b>400× faster than (111)</b>, giving <b>V-grooves</b>. It is anisotropic even though it is wet, because the crystal planes control it.</li>\n</ul>\n<h3>Lift-off (when there's no good etchant)</h3>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\n  a[\"Pattern resist<br>(re-entrant / undercut profile)\"] --> b[\"Deposit metal everywhere<br>(evaporation: poor sidewall = good here)\"] --> c[\"Dissolve resist in solvent\"] --> d[\"Metal on resist lifts off;<br>metal on wafer stays\"]"
+    },
+    {
+     "type": "html",
+     "html": "<p>Used for gold and multilayer metals in GaAs. Make a re-entrant profile with a double resist, or by soaking (e.g. chlorobenzene) to harden the top.</p>\n<h3>Vacuum basics</h3>\n<p>1 atm = 760 torr. Rough 10⁻¹–760, medium 10⁻⁴–10⁻¹, high 10⁻⁸–10⁻⁴, <b>UHV &lt;10⁻⁸ torr</b>. Lower pressure → longer mean free path (5 cm at 10⁻³ torr, 51 m at 10⁻⁶ torr) → more directional.</p>\n<h3>Plasma chemistry</h3>\n<ul>\n<li><b>Fluorine</b> gases (CF₄, C₂F₆, SF₆) are non-toxic. They etch Si, SiO₂ and Si₃N₄ into volatile SiF₄. Rate order: <b>Si &gt; Si₃N₄ &gt; SiO₂</b>. Si:SiO₂ is 50:1 (100:1 at −30 °C), but heavy ion bombardment destroys the selectivity.</li>\n<li>Add <b>O₂ (~10%)</b> → removes carbon → more free F → Si rate up to 10×.</li>\n<li>Add <b>H₂</b> (or use CHF₃) → scavenges F → carbon-rich → <b>polymer</b> deposits. SiO₂:Si becomes 20:1. Polymer on the <b>sidewalls</b> isn't hit by ions, so it protects them → <b>anisotropy</b>.</li>\n<li><b>Chlorine</b> gases for Al and Au (toxic, corrosive). <b>Oxygen</b> plasma for organics and photoresist (ashing).</li>\n</ul>\n<h3>Deep RIE (holes &gt;10 µm deep)</h3>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\n  A[\"SF6: short isotropic Si etch\"] --> B[\"C4F8: coat everything<br>with fluorocarbon polymer\"] --> C[\"Ions clear polymer<br>from floor only\"] --> A"
+    },
+    {
+     "type": "html",
+     "html": "<ul>\n<li><b>Bosch process</b> = the loop above. Gives near-vertical deep holes. Drawback: <b>scalloped</b> sidewalls.</li>\n<li><b>Cryogenic DRIE</b>: −100 to −150 °C, high-density plasma, O₂ forms an SiOₓF<sub>y</sub> sidewall layer (CHF₃ clears the floor). Si:SiO₂ selectivity 100–1500:1.</li>\n</ul>"
+    }
+   ]
+  },
+  {
+   "id": "c33",
+   "meta": "Chapter 3.3 · Metallization · 45 min",
+   "title": "Metallization",
+   "blocks": [
+    {
+     "type": "think",
+     "label": "Giga-chad mindset",
+     "html": "transistors are useless until they're wired. Metallization lays down a thin metal film (classically <b>aluminium</b>) and patterns it into wires and contacts. Every \"requirement\" is just what a good wire needs: conducts well, easy to make and pattern, sticks, survives heat, doesn't poison the chip, lasts."
+    },
+    {
+     "type": "html",
+     "html": "<p><b>Definition:</b> the process that interconnects IC components with a thin metal film (aluminium) patterned into fine conductor lines. Formed by <b>PVD</b> (evaporation, sputtering) or <b>CVD</b>.</p>\n<h3>11 requirements (group them to remember)</h3>\n<ul>\n<li><b>Electrical</b>: low resistivity; low contact resistance to devices.</li>\n<li><b>Process</b>: easy to form; easy to etch for patterning; should be oxidizable; stable through high-temp dry/wet oxidation; must not contaminate wafers.</li>\n<li><b>Mechanical</b>: mechanically stable; smooth surface.</li>\n<li><b>Reliability</b>: good lifetime; reliable long-term operation.</li>\n</ul>\n<h3>Aluminium</h3>\n<div class=\"tbl\"><table>\n<tr><th>Advantages</th><th>Disadvantages</th></tr>\n<tr><td>Good adherence, easy to deposit, good mechanical bonds, good conductivity</td><td>Al + Au form <b>\"purple plague\"</b> (brittle intermetallic). Above <b>~500 °C</b> during packaging, Al can melt through the oxide and cause a <b>short circuit</b></td></tr>\n</table></div>\n<p><b>Uses</b>: MOSFET gates, ohmic contacts, interconnects between thousands of MOSFETs, connection to the outside world.</p>\n<h3>4 problems in metallization</h3>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\n  P[Problems] --> D[\"Deposition<br>impurities, poor adhesion,<br>non-uniform thickness, cracks\"]\n  P --> PR[\"Processing<br>gate metal goes through many steps;<br>contact metal through few\"]\n  P --> M[\"Metallurgical / chemical<br>thermal reactions with<br>substrate or top layer\"]\n  P --> EM[\"Electromigration<br>high current density moves<br>metal atoms → open/short\"]"
+    },
+    {
+     "type": "html",
+     "html": "<p>Fix deposition problems with pure sources, high vacuum and a clean surface.</p>\n<h3>Vacuum evaporation (slide version)</h3>\n<ul>\n<li>Heat the source in a vacuum chamber (bell jar) until it vaporises; vapour travels to the substrate and condenses.</li>\n<li>Parts: <b>roughing pump</b> (first pump-down), <b>high-vacuum pump</b> with a liquid-N₂ cold trap, <b>sputter gas</b> (cleans the wafer surface), baffle, substrate heater.</li>\n<li><b>Global</b> heating: the whole source heats, and the boat can also evaporate and contaminate the film. <b>Local</b> heating: laser or <b>electron beam</b>, which melts only the spot hit.</li>\n<li>E-beam gun: cathode → accelerating grid → deflection plates → magnet bends the beam <b>270°</b> onto the source.</li>\n</ul>\n<h3>Sputter deposition (slide version)</h3>\n<ul>\n<li>Principle: <b>momentum exchange</b> between ions and target atoms (\"atomic billiards\").</li>\n<li>Target is the cathode (−), substrate is the anode (+), spacing <b>&lt;10 cm</b>.</li>\n<li>Breakdown voltage (slide calls it \"Pascal's law\", properly <b>Paschen's law</b>): <code>V ∝ P·L / (log(P·L) + b)</code>, where P = pressure and L = electrode spacing.</li>\n<li>Advantages: deposits many metals and insulators; can clean the substrate first. Disadvantage: damages the substrate surface.</li>\n</ul>"
+    }
+   ]
+  },
+  {
+   "id": "c34",
+   "meta": "Chapter 3.4 + 3.4.1 · Next-generation technologies · 75 min",
+   "title": "Next-generation technologies",
+   "blocks": [
+    {
+     "type": "think",
+     "label": "Giga-chad mindset",
+     "html": "shrinking the planar transistor has hit physics walls. The gate oxide is just <b>11 Å</b> (\"atoms don't scale\"), performance per watt has fallen since 130 nm, and the clock stopped rising around 2004. So there are only three ways forward: <b>(1) a better transistor shape</b> (FinFET → GAA → CFET), <b>(2) better materials</b> (high-k/metal gate, SiC, GaN, 2D), <b>(3) go vertical in packaging</b> (2.5D / 3D ICs, chiplets). Both PDFs are just these three ideas."
+    },
+    {
+     "type": "flow",
+     "code": "flowchart TD\n  W[\"Planar scaling wall<br>11 Å oxide · leakage · power · clock saturates\"] --> T[\"Better transistor<br>Planar → FinFET → GAA → CFET\"]\n  W --> M[\"New materials<br>high-k / metal gate · SiC · GaN · MoS2\"]\n  W --> P[\"Go 3D in packaging<br>2.5D interposer · 3D TSV · chiplets · HBM\"]\n  W --> L[\"Smaller wavelength<br>EUV 13.5 nm · High-NA\"]"
+    },
+    {
+     "type": "html",
+     "html": "<h3>A. Device roadmap (3.4, ASE deck)</h3>\n<ul>\n<li>Moore's law chart: exponential transistor count (1K memory in 1970 to 4G in 2010; 4004 to Itanium).</li>\n<li>Perf/W rose up to 130 nm, then <b>dropped</b> at 90/65/45 nm: \"performance at the expense of power\". So <b>multi-core</b> replaced clock speed (clock saturated around 2004).</li>\n<li>Roadmap: <b>High-k / metal gate</b> (2009–11) → <b>FinFET, nanowire, III-V</b> (2013–15) → <b>steep-slope, NEMS, graphene</b> (~2017). Samsung's view: Si era → \"gray zone\" (EUV, 3D stack) → quantum era (single-electron, CNT, molecular transistors).</li>\n</ul>\n\n<h3>B. 2.5D vs 3D IC</h3>\n<div class=\"tbl\"><table>\n<tr><th></th><th>2.5D IC</th><th>3D IC</th></tr>\n<tr><td>Structure</td><td>Dies <b>side by side</b> on a passive <b>silicon interposer with TSVs</b></td><td>Dies <b>stacked vertically</b>; <b>TSVs go through the active die</b></td></tr>\n<tr><td>Pros</td><td>Flexible mix and match, lower risk, works with current EDA tools, rework possible, short development time, lower cost</td><td><b>Lowest power, highest performance, smallest size</b></td></tr>\n<tr><td>Cons</td><td>Larger X-Y area, more power than 3D</td><td>Complex, high process risk, EDA gaps, hard test and rework, long development, costly, <b>heat</b></td></tr>\n<tr><td>Readiness</td><td>Available first</td><td>Later (performance rated \"excellent\")</td></tr>\n</table></div>\n<ul>\n<li><b>TSV</b> = through-silicon via, a vertical copper wire through the silicon. <b>RDL</b> = redistribution layer. <b>ELK/ULK</b> = extreme/ultra low-k dielectric (≤45 nm nodes, mechanically weak).</li>\n<li>Why 3D: massive bandwidth, shorter wires (less delay and power), more function per area, <b>heterogeneous integration</b> (CMOS + memory + RF + MEMS + photonics), reuse of proven IP.</li>\n<li><b>Function partitioning</b> (2.5D): instead of one 28 nm chip, put baseband at 28 nm and RF and PMU at older, cheaper nodes on one interposer.</li>\n<li>2.5D <b>bridges the wiring gap</b> between IC and substrate: substrate yield falls as L/S shrinks (85% at 40/40 µm, below 65% at 10/10 µm).</li>\n<li>Package evolution: wire-bond BGA → FC-BGA → WLCSP → <b>fan-out WLP</b> → SiP; stacked die → PoP → EPS → 2.5D → 3D.</li>\n</ul>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\n  A[\"Fab + TSV<br>(via first)\"] --> B[\"Backside<br>grinding\"] --> C[\"Surface<br>treatment\"] --> D[RDL] --> E[Micro-bump] --> F[Die stacking] --> G[\"Assembly<br>+ test\"]"
+    },
+    {
+     "type": "html",
+     "html": "<p>A 2.5D interposer flow is similar: TSV → backside grind → bottom RDL → top RDL + micro-bump → die stacking → assembly and test. TSV, grinding, RDL and bumping form a new <b>\"middle-end\"</b> between front-end fab and back-end assembly.</p>\n\n<h3>C. 3D IC challenges (\"cost is everything\")</h3>\n<p>Six areas: <b>assembly, metrology, test, thermal, design, system</b>.</p>\n<ul>\n<li><b>Yield compounds</b>: ten steps at 99.5% each give 95% overall. If the interface and TSV steps drop to 90%, overall falls to <b>70% → scrap</b>. Fix: <b>redundant TSVs</b> (4 signal / 2 spare gives 99.8% for a 4-die stack).</li>\n<li>Assembly: finer TSV micro-bump pitch needs <b>thermal-compression bonding</b> instead of standard reflow, which costs more.</li>\n<li>Metrology: TSVs need <b>3D X-ray CT</b>. Gaps: TSV stop-on-metal, interface adhesion, wafer-level test.</li>\n<li>Test: <b>known-good die (KGD)</b>, ≤50 µm pitch probing, thin wafers ≤100 µm. TSV wafer probing at 30 µm pitch had no solution.</li>\n<li>Thermal: hot spots, high power density. Answers: 3D floor-planning, thin-film thermoelectric coolers, micro-channels with nanofluid, liquid cooling, vapour chambers.</li>\n<li>Equipment criteria: thinning to 50 µm; via-last 20–50 µm, via-first 5–10 µm, aspect ratio 10; micro-bump at 30 µm pitch.</li>\n<li>Answer to all of it: <b>IC–package–system co-design</b> (electrical R-L-C via models, thermal simulation, mechanical fatigue models such as Coffin-Manson). Failure modes: ELK crack, bump IMC crack, underfill delamination.</li>\n<li>Bumps: eutectic has good fatigue but poor electromigration; <b>Cu pillar</b> has good electromigration but poor fatigue.</li>\n</ul>\n\n<h3>D. Modern view (3.4.1, 2026 briefing)</h3>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\n  P[\"Planar\"] --> F[\"FinFET<br>gate on 3 sides<br>22 nm → 3 nm\"] --> G[\"GAA nanosheet<br>gate on all 4 sides<br>2 nm class\"] --> C[\"CFET<br>nMOS stacked on pMOS<br>2030s\"]"
+    },
+    {
+     "type": "html",
+     "html": "<ul>\n<li><b>GAA</b>: better gate control at low voltage, adjustable sheet width (FinFET is limited by whole-fin \"quantization\"). Names: TSMC N2, Samsung MBCFET (first, 3 nm in 2022), Intel RibbonFET.</li>\n<li><b>Backside power delivery</b>: power rails go to the back of the wafer, freeing front-side routing and reducing <b>voltage droop</b>. Intel PowerVia (18A), TSMC Super Power Rail (A16), Samsung BSPDN.</li>\n<li><b>EUV</b>: tin droplet → CO₂ laser pre-pulse and main pulse → plasma emits <b>13.5 nm</b> → <b>mirror optics in vacuum</b> (everything absorbs EUV, so no lenses). About $200M per tool, one supplier (ASML). <b>High-NA EUV</b> (0.55 NA): ~8 nm half-pitch vs ~13 nm, half-size field, ~$350M+, adoption from ~2027. It replaces multi-patterning.</li>\n<li>Node names (3 nm, 2 nm) are <b>marketing labels</b>, not physical sizes.</li>\n<li><b>Why packaging is the new scaling</b>: reticle limit (~858 mm² max die), yield of big dies, AI bandwidth needs, and heterogeneity (logic, memory and I/O each want a different process).</li>\n<li><b>Chiplets</b>: higher yield, IP reuse, mixed nodes, faster launches. Standard: <b>UCIe</b>. 2.5D examples: TSMC <b>CoWoS</b>, Intel EMIB. 3D examples: TSMC SoIC, Intel <b>Foveros</b>.</li>\n<li><b>HBM</b>: 12–16 DRAM dies stacked with TSVs on a logic base die. It attacks the <b>memory wall</b> (compute grows faster than memory bandwidth).</li>\n<li><b>Hybrid bonding</b>: direct <b>Cu-to-Cu</b> bonds at ≤10 µm pitch (vs 25–50 µm micro-bumps). Steps: CMP planarise → align and press → anneal. Used in AMD 3D V-Cache.</li>\n<li>Also: glass substrates, co-packaged optics, panel-level packaging.</li>\n</ul>\n<div class=\"tbl\"><table>\n<tr><th>Property</th><th>Si</th><th>SiC (4H)</th><th>GaN</th></tr>\n<tr><td>Bandgap</td><td>1.12 eV</td><td>3.26 eV</td><td>3.4 eV</td></tr>\n<tr><td>Critical field (MV/cm)</td><td>0.3</td><td>2.8 (~10× Si)</td><td>3.3</td></tr>\n<tr><td>Thermal conductivity (W/cm·K)</td><td>~1.5</td><td>3–5 (best)</td><td>1.3–2</td></tr>\n<tr><td>Sweet spot</td><td>logic, &lt;600 V</td><td>650 V–3.3 kV+: EV inverters, chargers, grid</td><td>&lt;650 V, MHz switching: fast chargers, RF/5G, radar</td></tr>\n</table></div>\n<p>Beyond silicon: <b>2D channels</b> (MoS₂, WSe₂, atomically thin), <b>carbon nanotubes</b>, ultra-wide bandgap materials (Ga₂O₃, AlN, diamond). New paradigms: neuromorphic, photonic, quantum computing. Policy: US CHIPS Act ($52.7B), EU Chips Act (20% share by 2030), India Semiconductor Mission (₹76,000 crore); ~90% of leading-edge logic is made in Taiwan.</p>"
+    },
+    {
+     "type": "trap",
+     "label": "Don't get cooked",
+     "html": "don't mix up 2.5D and 3D. <b>2.5D = TSVs in a passive interposer, dies side by side. 3D = TSVs through the active die, dies stacked.</b> Also: EUV uses <b>mirrors</b>, not lenses."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "meta": "Chapter 4 + 4.1 · nMOS and CMOS fabrication · 2.5 h",
+   "title": "nMOS and CMOS process flow",
+   "blocks": [
+    {
+     "type": "think",
+     "label": "Giga-chad mindset",
+     "html": "this chapter is just Chapters 2–3.3 used in order. Every mask runs the <b>same 5-step lithography loop</b>. Once you know the loop, you only need to remember <b>what each mask is for</b>, in order. Build the transistor <b>bottom-up</b>: substrate → oxide window → gate → source/drain → contacts → metal."
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\n  L1[\"Grow / deposit layer\"] --> L2[\"Coat photoresist\"] --> L3[\"UV through mask\"] --> L4[\"Develop\"] --> L5[\"Etch layer<br>(HF for oxide)\"] --> L6[\"Strip resist<br>(H2SO4 / piranha)\"]"
+    },
+    {
+     "type": "html",
+     "html": "<h3>nMOS: 4 masks (Chapter 4)</h3>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart TD\n  A[\"p-type Si substrate<br>(lightly doped)\"] --> B[\"Grow thick SiO2 1 µm\"]\n  B --> M1[\"MASK 1: open window where<br>S, G, D will be (HF etch)\"]\n  M1 --> C[\"Grow thin gate oxide 0.1 µm\"]\n  C --> D[\"Deposit polysilicon 1–2 µm\"]\n  D --> M2[\"MASK 2: pattern poly gate<br>(etch poly + thin oxide)\"]\n  M2 --> E[\"n+ doping → Source and Drain<br>(gate acts as mask = self-aligned)\"]\n  E --> F[\"Grow thick SiO2 1 µm again\"]\n  F --> M3[\"MASK 3: contact cuts<br>to S, G, D\"]\n  M3 --> G[\"Deposit Al 1 µm\"]\n  G --> M4[\"MASK 4: pattern metal<br>keep only contacts / wires\"]\n  M4 --> H[Finished nMOS]"
+    },
+    {
+     "type": "html",
+     "html": "<ul>\n<li>Thicknesses: thick oxide 1 µm, gate oxide 0.1 µm, poly 1–2 µm, Al 1 µm.</li>\n<li>Chemicals: <b>HF</b> etches SiO₂; <b>H₂SO₄</b> strips resist.</li>\n<li>In these slides UV-exposed resist becomes <b>polymerised (hard)</b> and unexposed resist is washed off. That is <b>negative-resist</b> behaviour. The CMOS deck uses positive resist (\"softens where exposed\"). Say which you assume in the exam.</li>\n</ul>\n\n<h3>CMOS (n-well process): 6 masks (Chapter 4.1)</h3>\n<p>nMOS sits in the <b>p-substrate</b>. pMOS needs an n-type body, so we build an <b>n-well</b>. The <b>substrate is tied to GND</b> and the <b>n-well to VDD</b> through heavily doped <b>taps</b> (p⁺ substrate tap, n⁺ well tap). Metal on lightly doped Si would form a poor <b>Schottky diode</b> instead of an ohmic contact.</p>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart TD\n  S[\"p-substrate\"] --> O[\"Oxidation 900–1200 °C (H2O or O2)\"]\n  O --> M1[\"MASK 1 n-well:<br>resist → expose → HF etch oxide → piranha strip\"]\n  M1 --> W[\"Diffuse or implant As → n-well<br>then strip oxide (HF)\"]\n  W --> G[\"Thin gate oxide <20 Å<br>+ CVD poly from SiH4 (heavily doped)\"]\n  G --> M2[\"MASK 2 poly: pattern gates\"]\n  M2 --> M3[\"MASK 3 n+ diffusion:<br>nMOS S/D + n-well tap<br>(self-aligned to gate)\"]\n  M3 --> M4[\"MASK 4 p+ diffusion:<br>pMOS S/D + substrate tap\"]\n  M4 --> M5[\"MASK 5 contact:<br>thick field oxide, etch contact cuts\"]\n  M5 --> M6[\"MASK 6 metal:<br>sputter Al, pattern wires (VDD, GND, Y)\"]"
+    },
+    {
+     "type": "html",
+     "html": "<ul>\n<li><b>Self-aligned gate</b>: the poly gate itself blocks the dopant, so S/D line up exactly with the gate edges with no alignment error. <b>Poly beats metal</b> here because it doesn't melt in later high-temperature steps.</li>\n<li>Regions are still called \"diffusion\" even though implantation is used today.</li>\n<li>Why strip resist before the n-well step: so it doesn't melt in the hot furnace.</li>\n</ul>\n<h3>Circuits and layout (quick marks)</h3>\n<ul>\n<li>nMOS: gate 1 = ON. pMOS: gate 0 = ON.</li>\n<li><b>Inverter</b>: pMOS VDD→Y, nMOS Y→GND. <b>NAND</b>: pMOS in <b>parallel</b>, nMOS in <b>series</b>. <b>NOR</b>: pMOS in <b>series</b>, nMOS in <b>parallel</b>. 3-input NAND: Y low only if all inputs are 1.</li>\n<li>Feature size <b>f</b> = minimum poly width (S–D distance). <b>λ = f/2</b> (λ = 0.3 µm in a 0.6 µm process). It improves ~30% every 3 years.</li>\n<li>Design rules: metal 4λ width / 4λ spacing; diffusion 4λ/4λ; <b>poly 2λ width / 3λ spacing</b>; poly extends 2λ past diffusion; n-well surrounds p⁺ by 6λ and keeps 6λ from n⁺; contact surround 1λ (diffusion) / 2λ (poly); via spacing 3λ.</li>\n<li>Minimum transistor W/L = 4λ/2λ = \"1 unit\". In the inverter example pMOS = 8/2, nMOS = 4/2.</li>\n</ul>"
+    },
+    {
+     "type": "trap",
+     "label": "Don't get cooked",
+     "html": "count the masks. nMOS = <b>4</b>. CMOS n-well = <b>6</b> (n-well, poly, n⁺, p⁺, contact, metal). Gate oxide is <b>0.1 µm</b> in the nMOS deck vs <b>&lt;20 Å</b> in the CMOS deck. Answer from the deck the question matches."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "meta": "Chapter 5 + 5.1 · Packaging · 90 min",
+   "title": "IC packaging",
+   "blocks": [
+    {
+     "type": "think",
+     "label": "Giga-chad mindset",
+     "html": "a bare die is fragile and its pads are microscopic. The package <b>protects it</b>, <b>fans its tiny pads out</b> to something a PCB can solder, and <b>removes heat</b>. The history is one trend: <b>more I/O in less area</b>. Pins through holes → pins on the surface → balls under the chip → flip the chip → package the whole wafer."
+    },
+    {
+     "type": "html",
+     "html": "<h3>Die packaging process (5.1)</h3>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\n  W[Finished wafer] --> D[\"Dicing<br>cut into dies\"] --> A[\"Die attach<br>to lead frame / substrate\"] --> B[\"Die bonding<br>wire bond or flip-chip\"] --> M[\"Molding<br>transfer mold / underfill\"] --> F[\"Finishing<br>leaded: trim + form<br>leadless: bumping\"] --> T[Test]"
+    },
+    {
+     "type": "html",
+     "html": "<ul>\n<li><b>I/O</b> = number of connections (bond pads) from die to substrate. <b>Pitch (P)</b> = distance between bond pads. <b>L/S</b> = line width + space between traces.</li>\n<li><b>Bond pads</b> (Cu, Al, Au) sit at the die edge. <b>Passivation</b> covers the rest of the die against corrosion.</li>\n</ul>\n<h3>Wire bonding</h3>\n<p>Force + friction (+ heat/ultrasound) deform the wire onto the pad, atoms inter-diffuse, and a bond forms.</p>\n<div class=\"tbl\"><table>\n<tr><th>Method</th><th>Temp</th><th>Wire</th><th>Note</th></tr>\n<tr><td>Thermo-compression</td><td>300–500 °C</td><td>Au</td><td>high pressure, no ultrasound</td></tr>\n<tr><td>Ultrasonic</td><td>25 °C (room temp)</td><td>Au, Al</td><td>low pressure + ultrasonic energy</td></tr>\n<tr><td>Thermo-sonic</td><td>100–240 °C</td><td>Au, Cu</td><td>low pressure + ultrasound + heat</td></tr>\n</table></div>\n<p class=\"mono\" style=\"color:var(--muted)\">Logic: more ultrasound → less heat needed. Pads are Al or Au in all three.</p>\n<h3>Solder bump formation (for flip-chip)</h3>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\n  a[\"Die with bond pad<br>+ passivation\"] --> b[\"Photoresist,<br>open over pad\"] --> c[\"Sputter UBM<br>(under-bump metal)\"] --> d[\"Electroplate solder\"] --> e[\"Strip resist\"] --> f[\"Reflow → round bump\"]"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Package families</h3>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart TD\n  P[\"IC packages (30+ types)\"] --> TH[\"Through-hole\"]\n  P --> SM[\"Surface mount\"]\n  P --> CL[\"Contactless (PLLMC)\"]\n  TH --> TH1[\"Ceramic: CDIL, CPGA<br>Plastic: DIP, SDIP, SIL\"]\n  SM --> SM1[\"Dual: SO, SSOP, TSSOP\"]\n  SM --> SM2[\"Quad: QFP, LQFP, TQFP, PLCC\"]\n  SM --> SM3[\"Array: BGA, LFBGA, TFBGA\"]\n  SM --> SM4[\"Ceramic: CLLCC · Metal: MSQFP\"]"
+    },
+    {
+     "type": "html",
+     "html": "<div class=\"tbl\"><table>\n<tr><th>Through-hole (THT)</th><th>Surface mount (SMT)</th></tr>\n<tr><td>Leads go through <b>plated through-holes (PTH)</b> in the PCB and are soldered on the other side</td><td>Soldered directly onto the PCB surface; short leads, flat contacts or balls</td></tr>\n<tr><td><b>Strong mechanical bond</b>; drilling makes boards costly; now for bulky parts (electrolytic caps)</td><td>Smaller, fewer holes, <b>both sides</b> of board, <b>lower R and L</b> at the joint</td></tr>\n<tr><td></td><td>Cons: complex manufacturing, can't use on breadboards, joints can crack under thermal cycling with potting</td></tr>\n</table></div>\n<h3>CSP, BGA, flip-chip, WLCSP</h3>\n<ul>\n<li><b>CSP (Chip-Scale Package)</b>: single die, surface-mountable, package area <b>≤ 1.2 × die area</b>. Defined by size, not construction (can be flip-chip, wire-bonded, BGA, leaded).</li>\n<li><b>Wire-bonded BGA</b>: die faces up; <b>gold wires</b> go from pads to an <b>interposer</b> substrate; traces route to <b>solder balls</b> underneath; mould compound on top.</li>\n<li><b>Flip-chip BGA (FC-BGA)</b>: die is <b>flipped face-down</b> and solder bumps on the pads land directly on substrate traces, <b>no wires</b>. Underfill epoxy fills the gap. Pros: <b>lower inductance</b> (high frequency), <b>more pins</b>, better current distribution, less IR drop.</li>\n<li><b>WLCSP / WLP</b>: package the <b>whole wafer first, then dice</b> (conventional is dice then package). Layers up from the wafer: Al pad → nitride passivation → polymer 1 → <b>RDL</b> (redistribution layer) → polymer 2 → <b>UBM</b> → solder bump. The repassivation polymer gives stress relief and isolation.</li>\n<li><b>WLCSP vs FC</b>: FC needs an <b>interposer</b>; WLCSP doesn't.</li>\n</ul>"
+    },
+    {
+     "type": "flow",
+     "code": "flowchart LR\n  subgraph Conventional\n  A1[Wafer] --> A2[Dice] --> A3[Package each die]\n  end\n  subgraph WLCSP\n  B1[Wafer] --> B2[Package whole wafer] --> B3[Dice]\n  end"
+    },
+    {
+     "type": "html",
+     "html": "<div class=\"tbl\"><table>\n<tr><th>WLP advantages</th><th>WLP drawbacks</th></tr>\n<tr><td>Smallest size; least IC-to-PCB inductance; short cycle time; light and thin (no lead frame or mould); no underfill; cheap</td><td>Very high I/O needs tiny balls at tight pitch, so an expensive high-density PCB; <b>good and bad dies all get packaged</b></td></tr>\n</table></div>\n<p>Trend (I/O pitch shrinks over time): <b>DIP → PDIP → QFP → TCP → BGA → CSP → WLP</b>.</p>"
+    }
+   ]
+  },
+  {
+   "id": "last",
+   "meta": "Final revision · 60 min",
+   "title": "Last hour: the cheat codes (legal ones)",
+   "blocks": [
+    {
+     "type": "html",
+     "html": "<div class=\"tbl\"><table>\n<tr><th>Topic</th><th>Number to remember</th></tr>\n<tr><td>HEPA</td><td>99.99% at 0.3 µm; people cause 75% of contamination</td></tr>\n<tr><td>SC1 / SC2 / HF / Piranha</td><td>1:1:5 NH₄OH / 1:1:6 HCl / 1:50–1:100 15 s / 3:1–4:1 H₂SO₄; 75–80 °C, 10 min</td></tr>\n<tr><td>Oxidation</td><td>800–1200 °C; native ~2 nm; 0.45 × t<sub>ox</sub> Si consumed</td></tr>\n<tr><td>Diffusion drive-in</td><td>1000–1200 °C</td></tr>\n<tr><td>Ion implant</td><td>10–200 keV, 10⁻⁵–10⁻⁷ torr, ±1%, 10¹¹–10¹⁸ cm⁻³, resist OK below 120 °C</td></tr>\n<tr><td>MBE</td><td>UHV, ~1 monolayer/s, substrate ~600 °C, PBN to 1400 °C, RHEED</td></tr>\n<tr><td>SPE regrowth</td><td>&gt;600 °C</td></tr>\n<tr><td>Evaporation</td><td>≤10⁻⁶ torr</td></tr>\n<tr><td>Sputtering</td><td>1–100 mtorr Ar, RF 13.56 MHz, target–wafer &lt;10 cm</td></tr>\n<tr><td>LPCVD / PECVD</td><td>450–650 °C / 200–350 °C; Al melts at 660 °C, so keep &lt;450 °C after Al</td></tr>\n<tr><td>Litho λ</td><td>436 g · 365 i · 248 KrF · 193 ArF · 13.5 EUV</td></tr>\n<tr><td>Spin / bakes</td><td>2000–6000 rpm; soft 90–110 °C; hard 110–130 °C</td></tr>\n<tr><td>Proximity gap</td><td>10–50 µm → 2–3 µm features; steppers 5:1, 10:1</td></tr>\n<tr><td>KOH</td><td>(100) 400× faster than (111)</td></tr>\n<tr><td>Etch pressures</td><td>high-P plasma 0.1–10 torr · RIE 1–100 mtorr · ion mill 0.01–1 mtorr</td></tr>\n<tr><td>nMOS</td><td>4 masks; 1 µm / 0.1 µm / 1–2 µm / 1 µm</td></tr>\n<tr><td>CMOS</td><td>6 masks; λ = f/2; min W/L 4λ/2λ</td></tr>\n<tr><td>CSP</td><td>≤1.2× die area</td></tr>\n<tr><td>Wire bond temps</td><td>TC 300–500 °C · US 25 °C · TS 100–240 °C</td></tr>\n</table></div>\n<h3>Likely long questions (practise the flowchart for each)</h3>\n<ol class=\"q\">\n<li>Explain the CZ method with a diagram. Compare CZ and FZ.</li>\n<li>Classify crystal defects. Differentiate Schottky and Frenkel.</li>\n<li>Describe RCA cleaning. Why each step?</li>\n<li>What is epitaxy? Why is it used? Explain MBE (or LPE / CVD).</li>\n<li>Dry vs wet oxidation. Deal–Grove model.</li>\n<li>Diffusion vs ion implantation, with profiles. Draw the ion implanter.</li>\n<li>Evaporation vs sputtering. RF and magnetron sputtering.</li>\n<li>Compare APCVD, LPCVD and PECVD.</li>\n<li>Photolithography steps. Positive vs negative resist. Contact, proximity and projection printing.</li>\n<li>Wet vs dry etching. RIE. Bosch process. Anisotropy and selectivity.</li>\n<li>Requirements and problems of metallization.</li>\n<li>nMOS fabrication with neat cross-sections. CMOS n-well process.</li>\n<li>Wire bonding methods. FC-BGA vs wire-bond BGA. WLCSP and its advantages.</li>\n<li>GAA vs FinFET, EUV, chiplets / 2.5D / 3D, SiC and GaN.</li>\n</ol>"
+    },
+    {
+     "type": "think",
+     "label": "How to farm 10 marks of aura",
+     "html": "definition (1 line) → <b>why</b> it is needed (the problem it solves) → labelled diagram or flowchart → steps with numbers (temperature, pressure) → advantages / disadvantages → one application. Examiners reward the \"why\" and the numbers."
+    }
+   ]
+  }
+ ],
+ "CH": [
+  {
+   "id": "c0",
+   "name": "Ch 0 · Introduction",
+   "h": 0.25
+  },
+  {
+   "id": "c1",
+   "name": "Ch 1 · IC tech, crystals, wafers",
+   "h": 1.25
+  },
+  {
+   "id": "c2",
+   "name": "Ch 2 · Clean room, epitaxy, oxidation, doping",
+   "h": 3
+  },
+  {
+   "id": "c3",
+   "name": "Ch 3 · Deposition",
+   "h": 1.5
+  },
+  {
+   "id": "c31",
+   "name": "3.1 · Lithography",
+   "h": 1.5
+  },
+  {
+   "id": "c32",
+   "name": "3.2 · Etching",
+   "h": 1.5
+  },
+  {
+   "id": "c33",
+   "name": "3.3 · Metallization",
+   "h": 0.75
+  },
+  {
+   "id": "c34",
+   "name": "3.4 · Next-gen technologies",
+   "h": 1.25
+  },
+  {
+   "id": "c4",
+   "name": "Ch 4 · nMOS / CMOS fabrication",
+   "h": 2.5
+  },
+  {
+   "id": "c5",
+   "name": "Ch 5 · Packaging",
+   "h": 1.5
+  },
+  {
+   "id": "last",
+   "name": "Last hour revision",
+   "h": 1
+  }
+ ],
+ "VIBE": {
+  "c0": "Warm-up chapter. Literally free marks. A vacuum tube needed 50 W to flip ONE bit; a 2 g memory card casually holds a trillion. The tube didn't lose, it got deleted. Moore's law is transistors hitting the gym every 18–24 months and coming back half the size. You're already ahead of everyone who skipped this.",
+  "c1": "Silicon walked into the semiconductor party, grew its own oxide on the spot, survived 150 °C, and cost less than everyone else. Germanium's oxide dissolves in WATER. Bro got washed. Literally. CZ is the 300 mm mass-production giga chad; FZ is the ultra-pure nepo baby that physically can't get bigger than 150 mm. Learn the 4 wafer flats and you're one of 5 people in the hall who know them.",
+  "c2": "The biggest chapter, so this is where toppers are made. Fun fact: humans cause 75% of cleanroom contamination. You are the dust. RCA clean is a 3-step skincare routine for a wafer that has better skin than you. Dry oxide is the tuff one that guards the gate; wet oxide is fast and sloppy, so it gets stuck on field duty. Ion implantation hits dopants at 200 keV with surgical aim; diffusion is the unc who still shows up for deep junctions and somehow still wins.",
+  "c3": "Evaporation fires atoms in dead-straight lines and leaves sidewalls on read. Sputtering plays atomic billiards and actually covers the walls. Sputtering doesn't just beat evaporation, it sends it back to the lobby. Meanwhile PECVD runs at 200–350 °C so the aluminium doesn't melt down mid-semester. Know these four CVD types and the examiner can't touch you.",
+  "c31": "Lithography is just taking a selfie of the mask on silicon, except the camera costs more than your entire bloodline. Smaller wavelength = more aura: 436 nm → 13.5 nm is the hardest glow-up in engineering. Positive resist: exposed part gets kicked out of the group chat. Negative resist: exposed part stays, then swells up like it skipped leg day.",
+  "c32": "Wet etch is cheap and selective but spreads in every direction like gossip. Ion milling goes straight down and destroys everything in its path, zero loyalty. RIE has chemistry AND aim. RIE has rizz. RIE gets the girl. Then Bosch shows up, drills 100 µm straight down and leaves scallops as a signature. Disrespectful. Iconic.",
+  "c33": "Short chapter, easy marks, don't fumble it. Aluminium is the OG wire: sticks well, easy to deposit, no drama. Then it meets gold and they form purple plague. The most toxic relationship in electronics. Push too much current and electromigration has your metal atoms literally packing their bags and moving out.",
+  "c34": "Planar transistors hit an 11 Å oxide and the atoms said 'nah, we don't scale'. So engineers stopped going smaller and started going TALLER: FinFET → GAA → CFET. A 3D IC is Taipei 101; your 2D chip is a single-storey chai stall. EUV machines cost $200M, vaporise 50,000 tin droplets a second, and still need mirrors because lenses can't handle the aura.",
+  "c4": "This is the chapter that separates the chads from the NPCs. It's the same 6-step litho loop on repeat, but the ORDER of the masks is worth half the paper. nMOS = 4 masks. CMOS = 6. Say it in your sleep. Poly gate self-aligns because it doesn't melt. Draw neat cross-sections and the examiner will lowkey want to frame your answer sheet.",
+  "c5": "A bare die is fragile and needs a bodyguard with a PCB licence. Packaging's glow-up arc: through-hole (boomer) → SMT → BGA → flip-chip (did a full backflip) → WLCSP (packaged the whole wafer before cutting it, galaxy brain). Ultrasonic bonding works at 25 °C, the only one in the room that never breaks a sweat. Final chapter. You're basically done. Act like it.",
+  "last": "Final boss. One hour stands between you and full aura. Lock in these numbers, redraw the flowcharts, and walk into that hall like you designed the syllabus. Anyone who skipped this hour is already cooked; you're not anyone."
+ },
+ "FC": [
+  [
+   "c0",
+   "Timeline of devices (slide years)?",
+   "Vacuum tube 1904 → BJT 1948 → MOSFET 1959 → Monolithic IC 1961 → CMOS 1965"
+  ],
+  [
+   "c0",
+   "Moore's law?",
+   "Transistors per chip double every 18–24 months."
+  ],
+  [
+   "c1",
+   "4 ways to classify ICs?",
+   "By active device (bipolar / unipolar)\nBy application (analog / digital / mixed)\nBy technology (monolithic / hybrid)\nBy integration level (SSI → MSI → LSI → VLSI → ULSI)"
+  ],
+  [
+   "c1",
+   "Monolithic vs hybrid IC in one line?",
+   "Monolithic = everything on one chip (small, high frequency).\nHybrid = separate chips wired on a ceramic substrate (bigger, parasitics limit it)."
+  ],
+  [
+   "c1",
+   "Why silicon over germanium? (4)",
+   "1. Thermally grown SiO₂ is stable (GeO₂ is water-soluble)\n2. Bandgap 1.1 eV → works to 150 °C (Ge 100 °C)\n3. High intrinsic resistivity 2.3×10⁵ Ω·cm (Ge 47)\n4. Abundant and cheap"
+  ],
+  [
+   "c1",
+   "Schottky vs Frenkel defect?",
+   "Schottky: cation AND anion missing → density decreases.\nFrenkel: ion moves from its site into an interstitial → density unchanged."
+  ],
+  [
+   "c1",
+   "Edge vs screw dislocation?",
+   "Edge: extra half-plane (row) of atoms inserted.\nScrew: lattice sheared around a line, like a spiral ramp."
+  ],
+  [
+   "c1",
+   "Defects by dimension?",
+   "Point: vacancy, interstitial, substitutional, Schottky, Frenkel\nLine: edge, screw dislocation\nSurface: grain boundary, twin boundary\nVolume: void, crack"
+  ],
+  [
+   "c1",
+   "[hkl], (hkl), <hkl>, {hkl}?",
+   "[ ] one direction\n( ) one plane\n< > family of directions\n{ } family of planes"
+  ],
+  [
+   "c1",
+   "CZ: what sets orientation, what sets diameter?",
+   "The seed crystal sets orientation.\nPull rate + rotation speed set diameter."
+  ],
+  [
+   "c1",
+   "Why does CZ Si contain oxygen?",
+   "The melt sits in a quartz (SiO₂) crucible, which dissolves slightly."
+  ],
+  [
+   "c1",
+   "Float zone: how, and its limit?",
+   "RF coil melts a moving zone in a poly rod. No crucible → ultra pure, high resistivity.\nLimit: <150 mm diameter (surface tension), slow, expensive."
+  ],
+  [
+   "c1",
+   "Wafer flats: {111}p, {111}n, {100}p, {100}n?",
+   "{111}p: primary only\n{111}n: secondary at 45°\n{100}p: secondary at 90°\n{100}n: secondary at 180°"
+  ],
+  [
+   "c1",
+   "Ingot → wafer steps?",
+   "Grind to cylinder → grind flats/notch → slice with diamond wire → lap + polish"
+  ],
+  [
+   "c2",
+   "HEPA spec and biggest contamination source?",
+   "99.99% at 0.3 µm. People cause ~75%."
+  ],
+  [
+   "c2",
+   "Gowning order?",
+   "Hair cover → hood → shoe covers → coverall → gloves → face mask → safety glasses"
+  ],
+  [
+   "c2",
+   "SC1: recipe and job?",
+   "NH₄OH : H₂O₂ : H₂O = 1:1:5 (to 1:2:7), 75–80 °C, 10 min.\nRemoves organics + particles (APM)."
+  ],
+  [
+   "c2",
+   "SC2: recipe and job?",
+   "HCl : H₂O₂ : H₂O = 1:1:6 (to 1:2:8), 75–80 °C, 10 min.\nRemoves metal ions (Au, Fe, Cu) as soluble chlorides (HPM)."
+  ],
+  [
+   "c2",
+   "Piranha?",
+   "H₂SO₄ : H₂O₂ = 3:1 or 4:1, very hot (exothermic). Removes heavy organics and photoresist."
+  ],
+  [
+   "c2",
+   "Why the HF dip in RCA?",
+   "1:50–1:100 HF, ~15 s, room temperature. Strips the thin oxide (and ions trapped in it). Bare Si only."
+  ],
+  [
+   "c2",
+   "Epitaxy? Homo vs hetero?",
+   "Growing a single-crystal layer on a single-crystal substrate (the seed).\nHomo: Si on Si. Hetero: Si on sapphire."
+  ],
+  [
+   "c2",
+   "Why use an epi layer? (key 4)",
+   "Doping profiles impossible by diffusion/implant (light on heavy)\nO-free, low-C layer\nReduces CMOS latch-up\nBetter alpha-particle soft-error immunity in DRAM"
+  ],
+  [
+   "c2",
+   "4 epitaxy techniques?",
+   "CVD, MBE, LPE, solid-phase regrowth"
+  ],
+  [
+   "c2",
+   "MBE key features?",
+   "Ultra-high vacuum; effusion (Knudsen) cells; ~1 monolayer/s; substrate ~600 °C; RHEED in-situ monitoring; shutters give atomic-layer control (quantum wells)."
+  ],
+  [
+   "c2",
+   "LPE: used for and why?",
+   "Compound semiconductors (GaAs). Long minority-carrier lifetime → LEDs. Done in a tipping furnace."
+  ],
+  [
+   "c2",
+   "Solid-phase regrowth?",
+   "Heavy implant amorphises the surface → anneal >600 °C → recrystallises from the interface upward."
+  ],
+  [
+   "c2",
+   "Dry vs wet oxide: which for gate oxide and why?",
+   "Dry: slower, denser, higher breakdown → gate oxide.\nWet (steam): faster, OH weakens it → thick field oxide."
+  ],
+  [
+   "c2",
+   "How much Si is consumed by oxidation?",
+   "≈0.45 × oxide thickness."
+  ],
+  [
+   "c2",
+   "Deal–Grove equation and regimes?",
+   "t_ox² + A·t_ox = B(t+τ)\nThin: linear t_ox ≈ (B/A)t (reaction-limited)\nThick: parabolic t_ox² ≈ Bt (diffusion-limited)"
+  ],
+  [
+   "c2",
+   "Pyrogenic oxidation?",
+   "Burn H₂ + O₂ to make ultra-pure steam for wet oxidation (avoids impurities in water)."
+  ],
+  [
+   "c2",
+   "Two steps of diffusion?",
+   "Predeposition (high surface concentration) → drive-in at 1000–1200 °C (push deeper)."
+  ],
+  [
+   "c2",
+   "Dopant sources: solid, liquid, gas?",
+   "Solid: B/P puck, spin-on glass\nLiquid: POCl₃, BBr₃ (N₂ bubbled)\nGas: AsH₃, PH₃, B₂H₆ (lethal <1 ppm)"
+  ],
+  [
+   "c2",
+   "Ion implantation energy and pressure?",
+   "10–200 keV, vacuum 10⁻⁵–10⁻⁷ torr"
+  ],
+  [
+   "c2",
+   "Where is the dopant peak: implant vs diffusion?",
+   "Implant: below the surface at Rp (Gaussian).\nDiffusion: at the surface, spread ~2√(Dt)."
+  ],
+  [
+   "c2",
+   "Why anneal after implantation?",
+   "To repair lattice damage and electrically activate the dopants."
+  ],
+  [
+   "c2",
+   "Latch-up?",
+   "Parasitic pnpn (two BJTs) in CMOS turns on → regenerative low-resistance path VDD→GND. A p⁻ epi on a p⁺ substrate suppresses it."
+  ],
+  [
+   "c3",
+   "Why does evaporation give poor step coverage? Fix?",
+   "At ≤10⁻⁶ torr atoms fly in straight lines → shadowing.\nFix: rotate (planetary) + heat the substrate."
+  ],
+  [
+   "c3",
+   "E-beam evaporation: plus and minus?",
+   "Plus: only the charge centre melts → very pure.\nMinus: X-rays damage MOS devices."
+  ],
+  [
+   "c3",
+   "Why RF sputtering for insulators?",
+   "DC charges an insulating target positive and stops the process. RF (13.56 MHz) self-biases the smaller target electrode negative."
+  ],
+  [
+   "c3",
+   "Magnetron: plus and minus?",
+   "B field traps secondary electrons → more ions → faster deposition.\nMinus: uneven target erosion."
+  ],
+  [
+   "c3",
+   "Reactive sputtering example?",
+   "Ti + N₂ → TiN (diffusion barrier between Al and Si). Si + O₂ → SiO₂."
+  ],
+  [
+   "c3",
+   "Sputtering vs evaporation: 4 advantages?",
+   "Any material (alloys keep composition)\nBetter step coverage\nReactive sputtering makes compounds\nMany tuning knobs"
+  ],
+  [
+   "c3",
+   "LPCVD vs PECVD temperatures?",
+   "LPCVD 450–650 °C (mtorr–5 torr).\nPECVD 200–350 °C (plasma supplies the energy)."
+  ],
+  [
+   "c3",
+   "Why PECVD after aluminium?",
+   "Al melts at 660 °C, so steps after Al must stay below ~450 °C."
+  ],
+  [
+   "c3",
+   "Homogeneous vs heterogeneous CVD?",
+   "Homogeneous: reaction in the gas → particles fall → bad.\nHeterogeneous: reaction on the wafer surface → good film."
+  ],
+  [
+   "c3",
+   "Thermal oxide stress type and why?",
+   "Compressive. Si (2.6×10⁻⁶/°C) shrinks more than SiO₂ (5×10⁻⁷/°C) on cooling."
+  ],
+  [
+   "c31",
+   "Litho wavelengths?",
+   "g-line 436 · i-line 365 · KrF 248 · ArF 193 · EUV 13.5 nm"
+  ],
+  [
+   "c31",
+   "3 parts of photoresist?",
+   "Resin (base) + solvent (viscosity) + photoactive compound (PAC)"
+  ],
+  [
+   "c31",
+   "Positive vs negative resist?",
+   "Positive: exposed area dissolves (copy of mask); needs HMDS for adhesion.\nNegative: exposed area stays (inverse); swelling limits resolution."
+  ],
+  [
+   "c31",
+   "Litho steps in order?",
+   "Clean + HMDS → spin coat → soft bake (90–110 °C) → align/expose → develop → hard bake (110–130 °C) → etch/implant → strip"
+  ],
+  [
+   "c31",
+   "Spin thickness relation?",
+   "Thickness ∝ 1/√rpm. 2000–6000 rpm, 30–60 s, 0.6–1 µm."
+  ],
+  [
+   "c31",
+   "Contact vs proximity vs projection?",
+   "Contact: best cheap resolution, damages mask.\nProximity: 10–50 µm gap → 2–3 µm features.\nProjection: lenses, 5:1/10:1 steppers, most used."
+  ],
+  [
+   "c31",
+   "Why reduction steppers help?",
+   "Bigger, cheaper mask; dirt and defects shrink; less mask thermal effect; only each field needs to be flat."
+  ],
+  [
+   "c31",
+   "Exposure dose?",
+   "Dose (mJ/cm²) = intensity (mW/cm²) × time (s)"
+  ],
+  [
+   "c31",
+   "E-beam lithography: pros and cons?",
+   "λ <0.1 nm, <10 nm features, depth of focus >10 µm, no mask.\nNeeds vacuum, serial writing → slow."
+  ],
+  [
+   "c31",
+   "X-ray lithography is famous for?",
+   "Very high aspect-ratio resist (>1 mm thick), moulds for electroplating. Synchrotron is the brightest source."
+  ],
+  [
+   "c32",
+   "Anisotropy formula?",
+   "A = 1 − R_lateral / R_vertical. A=1 vertical, A=0 isotropic."
+  ],
+  [
+   "c32",
+   "Selectivity?",
+   "Ratio of etch rates. Si:SiO₂ = 20:1 means Si etches 20× faster."
+  ],
+  [
+   "c32",
+   "BOE / BHF?",
+   "HF + NH₄F buffer. Keeps HF strength constant and reduces resist lifting."
+  ],
+  [
+   "c32",
+   "SiO₂ + HF reaction?",
+   "SiO₂ + 6HF → H₂SiF₆ + 2H₂O"
+  ],
+  [
+   "c32",
+   "KOH anisotropy?",
+   "(100) etches 400× faster than (111) → V-grooves."
+  ],
+  [
+   "c32",
+   "Lift-off steps?",
+   "Pattern resist (re-entrant) → deposit metal → dissolve resist → metal on resist lifts away."
+  ],
+  [
+   "c32",
+   "Three dry-etch regimes?",
+   "High-P plasma 0.1–10 torr: chemical, isotropic, selective\nRIE 1–100 mtorr: both, tunable\nIon milling 0.01–1 mtorr: physical, anisotropic, not selective"
+  ],
+  [
+   "c32",
+   "O₂ vs H₂ added to CF₄?",
+   "O₂ (~10%) → more free F → Si rate up 10×.\nH₂ → polymer forms → SiO₂:Si 20:1 and sidewall protection (anisotropy)."
+  ],
+  [
+   "c32",
+   "Bosch process?",
+   "Alternate SF₆ etch ↔ C₄F₈ polymer passivation. Ions clear the floor only → deep vertical holes. Downside: scalloped sidewalls."
+  ],
+  [
+   "c33",
+   "Metallization?",
+   "Interconnecting IC components with a thin patterned metal film (Al), by PVD or CVD."
+  ],
+  [
+   "c33",
+   "Purple plague?",
+   "Brittle Al–Au intermetallic compound that forms at Al pad / Au wire bonds."
+  ],
+  [
+   "c33",
+   "4 problems of metallization?",
+   "Deposition, processing, metallurgical/chemical interaction, electromigration"
+  ],
+  [
+   "c33",
+   "Electromigration?",
+   "High current density pushes metal atoms along → voids (opens) and hillocks (shorts)."
+  ],
+  [
+   "c33",
+   "Paschen's law (slide: 'Pascal')?",
+   "Breakdown V ∝ P·L / (log(P·L) + b)"
+  ],
+  [
+   "c33",
+   "Global vs local evaporation?",
+   "Global: whole source heated; the boat can evaporate too (contamination).\nLocal: laser/e-beam melts only a spot. E-beam bent 270° by a magnet."
+  ],
+  [
+   "c34",
+   "2.5D vs 3D IC?",
+   "2.5D: dies side by side on a passive Si interposer with TSVs.\n3D: dies stacked; TSVs through the active die."
+  ],
+  [
+   "c34",
+   "TSV?",
+   "Through-silicon via: vertical Cu connection through the silicon die or interposer."
+  ],
+  [
+   "c34",
+   "FinFET vs GAA?",
+   "FinFET: gate on 3 sides (22 → 3 nm).\nGAA nanosheet: gate on all sides, better control at low voltage (2 nm class)."
+  ],
+  [
+   "c34",
+   "Backside power delivery benefit?",
+   "Power rails on the wafer back free front routing and reduce voltage droop (Intel PowerVia, TSMC Super Power Rail)."
+  ],
+  [
+   "c34",
+   "EUV: wavelength and why mirrors?",
+   "13.5 nm from tin plasma. Everything absorbs EUV, so reflective mirror optics in vacuum, no lenses."
+  ],
+  [
+   "c34",
+   "Hybrid bonding?",
+   "Direct Cu-to-Cu bond at ≤10 µm pitch (vs 25–50 µm micro-bumps): CMP → align/press → anneal."
+  ],
+  [
+   "c34",
+   "HBM?",
+   "12–16 DRAM dies stacked with TSVs on a logic base die. Attacks the memory wall."
+  ],
+  [
+   "c34",
+   "SiC vs GaN sweet spots?",
+   "SiC (3.26 eV): 650 V–3.3 kV+, EV inverters.\nGaN (3.4 eV): <650 V, MHz switching, fast chargers, RF/5G."
+  ],
+  [
+   "c34",
+   "3D yield compounding example?",
+   "10 steps × 99.5% = 95%. If TSV/interface steps are 90%, overall ≈ 70% → scrap. Fix: redundant TSVs."
+  ],
+  [
+   "c34",
+   "Why scaling moved to packaging (4)?",
+   "Reticle limit ~858 mm², yield of large dies, AI bandwidth, heterogeneous processes."
+  ],
+  [
+   "c4",
+   "nMOS 4 masks?",
+   "1 active window (thick oxide) · 2 poly gate · 3 contact cuts · 4 metal"
+  ],
+  [
+   "c4",
+   "CMOS n-well 6 masks?",
+   "n-well · poly · n⁺ diffusion · p⁺ diffusion · contact · metal"
+  ],
+  [
+   "c4",
+   "nMOS thicknesses?",
+   "Thick oxide 1 µm · gate oxide 0.1 µm · poly 1–2 µm · Al 1 µm"
+  ],
+  [
+   "c4",
+   "Self-aligned gate: what and why poly?",
+   "The gate blocks the S/D dopant, so S/D line up with the gate edges automatically. Poly survives high temperature; metal would melt."
+  ],
+  [
+   "c4",
+   "Why substrate and well taps?",
+   "Substrate → GND, n-well → VDD. Heavy doping (p⁺/n⁺) gives an ohmic contact; metal on light doping gives a Schottky diode."
+  ],
+  [
+   "c4",
+   "NAND vs NOR transistor arrangement?",
+   "NAND: pMOS parallel, nMOS series.\nNOR: pMOS series, nMOS parallel."
+  ],
+  [
+   "c4",
+   "λ?",
+   "λ = f/2 (f = minimum poly width). Min transistor W/L = 4λ/2λ."
+  ],
+  [
+   "c4",
+   "n-well dopant and resist strip in CMOS deck?",
+   "Arsenic (diffusion or implant). Resist stripped with piranha; oxide etched with HF."
+  ],
+  [
+   "c5",
+   "Die packaging flow?",
+   "Dicing → die attach → wire/flip-chip bond → molding → trim & form / bumping → test"
+  ],
+  [
+   "c5",
+   "Wire bonding: 3 types and temperatures?",
+   "Thermo-compression 300–500 °C (Au, no ultrasound)\nUltrasonic 25 °C (Au, Al)\nThermo-sonic 100–240 °C (Au, Cu)"
+  ],
+  [
+   "c5",
+   "CSP definition?",
+   "Single die, direct surface-mount, package area ≤1.2× die area."
+  ],
+  [
+   "c5",
+   "Flip-chip vs wire bond BGA?",
+   "FC: die face-down on solder bumps, no wires → lower inductance, more I/O, less IR drop.\nWire bond: die face-up, Au wires to interposer."
+  ],
+  [
+   "c5",
+   "WLCSP vs conventional order?",
+   "Conventional: wafer → dice → package.\nWLCSP: wafer → package → dice. No interposer (FC needs one)."
+  ],
+  [
+   "c5",
+   "WLP layer stack?",
+   "Si → Al pad → nitride passivation → polymer 1 → RDL → polymer 2 → UBM → solder bump"
+  ],
+  [
+   "c5",
+   "THT vs SMT?",
+   "THT: leads through plated holes, strong but costly drilling.\nSMT: on the surface, smaller, both sides, lower R/L, complex process."
+  ],
+  [
+   "c5",
+   "Solder bump formation steps?",
+   "Die + passivation → resist → sputter UBM → electroplate solder → strip resist → reflow"
+  ],
+  [
+   "c5",
+   "I/O, pitch, L/S?",
+   "I/O = number of pad connections. Pitch = pad-to-pad distance. L/S = trace line width + spacing."
+  ],
+  [
+   "c5",
+   "WLP drawbacks?",
+   "High I/O needs tiny balls and an expensive dense PCB. Good AND bad dies all get packaged."
+  ]
+ ],
+ "QZ": [
+  [
+   "c0",
+   "Moore's law says transistor count doubles every…",
+   [
+    "6 months",
+    "18–24 months",
+    "5 years",
+    "10 years"
+   ],
+   1,
+   "Classic statement on the slide: 18–24 months."
+  ],
+  [
+   "c1",
+   "Which is the main reason Si beat Ge?",
+   [
+    "Higher mobility",
+    "Stable thermally grown oxide",
+    "Smaller bandgap",
+    "Lower resistivity"
+   ],
+   1,
+   "SiO₂ grows naturally on Si and is stable. GeO₂ is unstable and water-soluble."
+  ],
+  [
+   "c1",
+   "A Frenkel defect…",
+   [
+    "Lowers crystal density",
+    "Is a cation-anion vacancy pair",
+    "Moves an ion to an interstitial site",
+    "Is a line defect"
+   ],
+   2,
+   "Frenkel = vacancy + interstitial of the same ion, so density stays the same."
+  ],
+  [
+   "c1",
+   "Grain boundary is a ___ defect.",
+   [
+    "Point",
+    "Line",
+    "Surface",
+    "Volume"
+   ],
+   2,
+   "Grain and twin boundaries are surface (2-D) defects."
+  ],
+  [
+   "c1",
+   "{100} notation means…",
+   [
+    "One direction",
+    "One plane",
+    "Family of directions",
+    "Family of planes"
+   ],
+   3,
+   "Curly braces = family of planes."
+  ],
+  [
+   "c1",
+   "Oxygen in CZ silicon comes from…",
+   [
+    "Argon gas",
+    "Quartz crucible",
+    "Seed crystal",
+    "Graphite heater"
+   ],
+   1,
+   "The SiO₂ crucible slowly dissolves into the melt."
+  ],
+  [
+   "c1",
+   "Float zone silicon is preferred for…",
+   [
+    "Cheap logic ICs",
+    "High-power devices",
+    "Solar cells",
+    "300 mm wafers"
+   ],
+   1,
+   "FZ gives very high purity and resistivity, ideal for power devices."
+  ],
+  [
+   "c1",
+   "A {100} n-type wafer has its secondary flat at…",
+   [
+    "None",
+    "45°",
+    "90°",
+    "180°"
+   ],
+   3,
+   "p111 none, n111 45°, p100 90°, n100 180°."
+  ],
+  [
+   "c2",
+   "Largest source of cleanroom contamination?",
+   [
+    "Equipment",
+    "Ventilation",
+    "People",
+    "Room structure"
+   ],
+   2,
+   "People cause ~75%."
+  ],
+  [
+   "c2",
+   "SC2 (HPM) mainly removes…",
+   [
+    "Organics",
+    "Native oxide",
+    "Metal ions",
+    "Photoresist"
+   ],
+   2,
+   "HCl forms soluble metal chlorides."
+  ],
+  [
+   "c2",
+   "SC1 mixture is…",
+   [
+    "HCl + H₂O₂ + H₂O",
+    "NH₄OH + H₂O₂ + H₂O",
+    "H₂SO₄ + H₂O₂",
+    "HF + NH₄F"
+   ],
+   1,
+   "APM: ammonia peroxide mixture, 1:1:5."
+  ],
+  [
+   "c2",
+   "Piranha solution is…",
+   [
+    "H₂SO₄ + H₂O₂",
+    "HCl + HNO₃",
+    "HF + HNO₃",
+    "NH₄OH + H₂O₂"
+   ],
+   0,
+   "Sulphuric peroxide mixture, 3:1 or 4:1, removes resist."
+  ],
+  [
+   "c2",
+   "Which epitaxy technique uses RHEED for in-situ monitoring?",
+   [
+    "LPE",
+    "APCVD",
+    "MBE",
+    "Solid-phase"
+   ],
+   2,
+   "MBE runs in UHV, so electron diffraction (RHEED) works."
+  ],
+  [
+   "c2",
+   "LPE layers suit LEDs because of…",
+   [
+    "High growth rate",
+    "Long minority-carrier lifetime",
+    "Low temperature",
+    "UHV"
+   ],
+   1,
+   "Long lifetime gives good optical devices."
+  ],
+  [
+   "c2",
+   "Which oxide is used for MOS gates?",
+   [
+    "Wet",
+    "Dry",
+    "Pyrogenic wet",
+    "Native"
+   ],
+   1,
+   "Dry oxide is denser with higher breakdown voltage."
+  ],
+  [
+   "c2",
+   "Silicon consumed during oxidation ≈",
+   [
+    "0.1 × t_ox",
+    "0.45 × t_ox",
+    "1 × t_ox",
+    "2.2 × t_ox"
+   ],
+   1,
+   "About 45% of the oxide thickness."
+  ],
+  [
+   "c2",
+   "For thick oxides, Deal–Grove growth is…",
+   [
+    "Linear",
+    "Parabolic",
+    "Exponential",
+    "Constant"
+   ],
+   1,
+   "t_ox² ≈ Bt: diffusion through the oxide limits it."
+  ],
+  [
+   "c2",
+   "Ion implant dopant peak is…",
+   [
+    "At the surface",
+    "At depth Rp below the surface",
+    "Uniform",
+    "At the back of the wafer"
+   ],
+   1,
+   "Gaussian peaked at the projected range Rp. Diffusion peaks at the surface."
+  ],
+  [
+   "c2",
+   "Which is NOT an advantage of implantation over diffusion?",
+   [
+    "±1% dose control",
+    "Low temperature",
+    "Resist can be a mask",
+    "No lattice damage"
+   ],
+   3,
+   "Implantation damages the lattice and needs an anneal."
+  ],
+  [
+   "c2",
+   "POCl₃ is a ___ dopant source.",
+   [
+    "Solid",
+    "Liquid",
+    "Gas",
+    "Plasma"
+   ],
+   1,
+   "Liquid source; N₂ is bubbled through it."
+  ],
+  [
+   "c2",
+   "Epitaxial p⁻ on p⁺ substrate helps reduce…",
+   [
+    "Electromigration",
+    "Latch-up",
+    "Purple plague",
+    "Edge bead"
+   ],
+   1,
+   "It suppresses the parasitic pnpn in CMOS."
+  ],
+  [
+   "c3",
+   "Poor step coverage of evaporation is useful for…",
+   [
+    "Via filling",
+    "Lift-off",
+    "Gate oxide",
+    "CMP"
+   ],
+   1,
+   "Discontinuous sidewalls let the resist dissolve and lift metal off."
+  ],
+  [
+   "c3",
+   "E-beam evaporation is avoided for MOS because of…",
+   [
+    "Low purity",
+    "X-ray damage",
+    "Low rate",
+    "Alloy limits"
+   ],
+   1,
+   "The e-beam generates X-rays that damage MOS oxides."
+  ],
+  [
+   "c3",
+   "RF sputtering is needed for…",
+   [
+    "Aluminium",
+    "Copper",
+    "SiO₂ target",
+    "Titanium"
+   ],
+   2,
+   "Insulating targets charge up under DC."
+  ],
+  [
+   "c3",
+   "Magnetron sputtering's disadvantage?",
+   [
+    "Slow rate",
+    "Uneven target erosion",
+    "Needs UHV",
+    "No alloys"
+   ],
+   1,
+   "Electrons are confined in one track, eroding a groove."
+  ],
+  [
+   "c3",
+   "Typical PECVD temperature?",
+   [
+    "200–350 °C",
+    "450–650 °C",
+    "800–1200 °C",
+    "25 °C"
+   ],
+   0,
+   "Plasma supplies energy, so it's low temperature: good after Al."
+  ],
+  [
+   "c3",
+   "APCVD is rarely used now because of…",
+   [
+    "High cost",
+    "Gas-phase nucleation particles",
+    "Low temperature",
+    "Vacuum needed"
+   ],
+   1,
+   "Homogeneous reactions make particles that fall on the wafer."
+  ],
+  [
+   "c3",
+   "TiN is mainly used as…",
+   [
+    "Gate oxide",
+    "Diffusion barrier",
+    "Photoresist",
+    "Etch gas"
+   ],
+   1,
+   "Stops Al and Si inter-diffusion. Made by reactive sputtering."
+  ],
+  [
+   "c31",
+   "i-line wavelength?",
+   [
+    "436 nm",
+    "365 nm",
+    "248 nm",
+    "193 nm"
+   ],
+   1,
+   "g 436, i 365, KrF 248, ArF 193."
+  ],
+  [
+   "c31",
+   "In a positive resist, exposed regions…",
+   [
+    "Harden",
+    "Dissolve in developer",
+    "Swell",
+    "Reflect"
+   ],
+   1,
+   "Positive = exposed goes away; the pattern copies the mask."
+  ],
+  [
+   "c31",
+   "HMDS is used to…",
+   [
+    "Strip resist",
+    "Improve resist adhesion",
+    "Develop resist",
+    "Reduce swelling"
+   ],
+   1,
+   "Positive resist sticks poorly to Si/SiO₂ because of water."
+  ],
+  [
+   "c31",
+   "Proximity printing gap and resolution?",
+   [
+    "0 µm, <0.1 µm",
+    "10–50 µm, 2–3 µm",
+    "1 mm, 10 µm",
+    "Lens, <0.1 µm"
+   ],
+   1,
+   "The gap causes diffraction, so 2–3 µm."
+  ],
+  [
+   "c31",
+   "Most widely used exposure method in IC fabs?",
+   [
+    "Contact",
+    "Proximity",
+    "Projection (stepper)",
+    "Nano-imprint"
+   ],
+   2,
+   "5:1 or 10:1 reduction steppers."
+  ],
+  [
+   "c31",
+   "Hard bake temperature?",
+   [
+    "60 °C",
+    "90–110 °C",
+    "110–130 °C",
+    "300 °C"
+   ],
+   2,
+   "Soft bake 90–110 °C; hard bake 110–130 °C."
+  ],
+  [
+   "c31",
+   "E-beam lithography's main drawback?",
+   [
+    "Poor resolution",
+    "Slow (vacuum, serial)",
+    "Needs masks",
+    "Small depth of focus"
+   ],
+   1,
+   "Writing point by point in vacuum is slow."
+  ],
+  [
+   "c32",
+   "A = 1 means the etch is…",
+   [
+    "Isotropic",
+    "Perfectly anisotropic",
+    "Non-selective",
+    "Stopped"
+   ],
+   1,
+   "No lateral etching."
+  ],
+  [
+   "c32",
+   "Ion milling is…",
+   [
+    "Chemical and selective",
+    "Physical, anisotropic, non-selective",
+    "High pressure",
+    "Isotropic"
+   ],
+   1,
+   "Inert Ar ions at 0.01–1 mtorr sputter anything."
+  ],
+  [
+   "c32",
+   "KOH etches (100) Si about ___ faster than (111).",
+   [
+    "4×",
+    "40×",
+    "400×",
+    "4000×"
+   ],
+   2,
+   "Gives V-grooves along (111) planes."
+  ],
+  [
+   "c32",
+   "Adding H₂ to a CF₄ plasma…",
+   [
+    "Raises Si rate",
+    "Forms polymer, raises SiO₂:Si selectivity",
+    "Removes carbon",
+    "Stops etching"
+   ],
+   1,
+   "Polymer coats Si and sidewalls; SiO₂:Si reaches 20:1."
+  ],
+  [
+   "c32",
+   "Bosch process alternates…",
+   [
+    "SF₆ etch and C₄F₈ passivation",
+    "HF and HNO₃",
+    "O₂ and Ar",
+    "Cl₂ and BCl₃"
+   ],
+   0,
+   "Leaves scalloped sidewalls."
+  ],
+  [
+   "c32",
+   "Chlorine-based plasmas are needed to etch…",
+   [
+    "SiO₂",
+    "Photoresist",
+    "Aluminium",
+    "Si₃N₄"
+   ],
+   2,
+   "Al and Au need Cl. Fluorine handles Si, SiO₂, Si₃N₄."
+  ],
+  [
+   "c33",
+   "'Purple plague' is…",
+   [
+    "Al–Au intermetallic",
+    "Cu oxidation",
+    "Resist residue",
+    "Electromigration void"
+   ],
+   0,
+   "Brittle compound at Au wire / Al pad bonds."
+  ],
+  [
+   "c33",
+   "High current density causes…",
+   [
+    "Purple plague",
+    "Electromigration",
+    "Latch-up",
+    "Edge bead"
+   ],
+   1,
+   "Metal atoms drift with the electron flow → voids and opens."
+  ],
+  [
+   "c33",
+   "In the e-beam gun, the magnet bends the beam by…",
+   [
+    "45°",
+    "90°",
+    "180°",
+    "270°"
+   ],
+   3,
+   "270° keeps the filament out of the vapour stream."
+  ],
+  [
+   "c34",
+   "In a 2.5D IC the TSVs are located in…",
+   [
+    "The active processor",
+    "A passive silicon interposer",
+    "The PCB",
+    "The mould"
+   ],
+   1,
+   "3D puts TSVs through the active die."
+  ],
+  [
+   "c34",
+   "EUV wavelength?",
+   [
+    "193 nm",
+    "248 nm",
+    "13.5 nm",
+    "0.1 nm"
+   ],
+   2,
+   "Generated from tin plasma, using mirror optics."
+  ],
+  [
+   "c34",
+   "Gate-all-around differs from FinFET because…",
+   [
+    "Gate on 2 sides",
+    "Gate on all sides",
+    "No gate oxide",
+    "Uses planar channel"
+   ],
+   1,
+   "Stacked nanosheets with the gate wrapped all round."
+  ],
+  [
+   "c34",
+   "Best material for EV traction inverters (650 V–3.3 kV)?",
+   [
+    "Si",
+    "GaAs",
+    "SiC",
+    "Ge"
+   ],
+   2,
+   "SiC: 3.26 eV, ~10× breakdown field."
+  ],
+  [
+   "c34",
+   "Hybrid bonding joins dies by…",
+   [
+    "Wire bonds",
+    "Solder micro-bumps",
+    "Direct Cu-to-Cu bonds",
+    "Adhesive"
+   ],
+   2,
+   "≤10 µm pitch, after CMP and anneal."
+  ],
+  [
+   "c34",
+   "10 steps at 99.5% yield each give about…",
+   [
+    "99.5%",
+    "95%",
+    "70%",
+    "50%"
+   ],
+   1,
+   "0.995¹⁰ ≈ 0.95. Yield compounds."
+  ],
+  [
+   "c4",
+   "How many masks in the basic nMOS flow?",
+   [
+    "3",
+    "4",
+    "6",
+    "8"
+   ],
+   1,
+   "Active, poly, contact, metal."
+  ],
+  [
+   "c4",
+   "Which is NOT one of the 6 CMOS n-well masks?",
+   [
+    "n-well",
+    "p⁺ diffusion",
+    "Buried layer",
+    "Contact"
+   ],
+   2,
+   "n-well, poly, n⁺, p⁺, contact, metal."
+  ],
+  [
+   "c4",
+   "Poly-Si is used for self-aligned gates because…",
+   [
+    "Lowest resistance",
+    "Survives later high-temperature steps",
+    "Transparent to UV",
+    "Cheapest metal"
+   ],
+   1,
+   "Metal would melt during S/D processing."
+  ],
+  [
+   "c4",
+   "n-well is tied to…",
+   [
+    "GND",
+    "VDD",
+    "Gate",
+    "Floating"
+   ],
+   1,
+   "Substrate to GND, n-well to VDD through taps."
+  ],
+  [
+   "c4",
+   "In a CMOS NAND gate, the nMOS transistors are in…",
+   [
+    "Parallel",
+    "Series",
+    "Cross-coupled",
+    "Not used"
+   ],
+   1,
+   "NAND: nMOS series, pMOS parallel."
+  ],
+  [
+   "c4",
+   "Gate oxide thickness in the nMOS deck?",
+   [
+    "1 µm",
+    "0.1 µm",
+    "<20 Å",
+    "1–2 µm"
+   ],
+   1,
+   "Thick oxide 1 µm, gate oxide 0.1 µm, poly 1–2 µm."
+  ],
+  [
+   "c5",
+   "CSP area is at most…",
+   [
+    "1.0× die",
+    "1.2× die",
+    "1.5× die",
+    "2× die"
+   ],
+   1,
+   "Chip-scale package ≤1.2× die area."
+  ],
+  [
+   "c5",
+   "Which wire bonding works at room temperature?",
+   [
+    "Thermo-compression",
+    "Ultrasonic",
+    "Thermo-sonic",
+    "Reflow"
+   ],
+   1,
+   "Ultrasonic at 25 °C; ultrasound replaces heat."
+  ],
+  [
+   "c5",
+   "WLCSP differs from FC-BGA because WLCSP…",
+   [
+    "Uses gold wires",
+    "Needs no interposer",
+    "Is through-hole",
+    "Is diced first"
+   ],
+   1,
+   "Package is built on the wafer; FC needs an interposer."
+  ],
+  [
+   "c5",
+   "In WLCSP the order is…",
+   [
+    "Dice → package",
+    "Package → dice",
+    "Mould → dice → bond",
+    "Bond → dice"
+   ],
+   1,
+   "The whole wafer is packaged, then diced."
+  ],
+  [
+   "c5",
+   "UBM stands for…",
+   [
+    "Upper bond metal",
+    "Under-bump metallization",
+    "Ultra-thin bonding mask",
+    "Uniform ball mount"
+   ],
+   1,
+   "Sputtered under the solder bump on the bond pad."
+  ],
+  [
+   "c5",
+   "Main advantage of SMT over THT?",
+   [
+    "Stronger joints",
+    "Smaller, both board sides, lower R/L",
+    "Easier on breadboard",
+    "Simpler process"
+   ],
+   1,
+   "THT gives stronger mechanical bonds; SMT wins on size and electrical performance."
+  ]
+ ],
+ "WINS": [
+  "W. Was there ever any doubt?",
+  "Ate that. Zero crumbs. Examiner shaking.",
+  "Giga chad answer. The professor felt that.",
+  "Tuff. +100 aura. Don't let it go to your head (let it).",
+  "Goated. Write that on your forehead.",
+  "Main character energy. The other options were extras.",
+  "You mogged that question so hard it apologised.",
+  "Let him cook. He cooked. He plated. Michelin star.",
+  "Too easy. Next.",
+  "Certified topper behaviour.",
+  "That wasn't an answer, that was a flex.",
+  "Silicon itself would be proud."
+ ],
+ "LS": [
+  "L. Bro got mogged by a multiple-choice question.",
+  "Cooked. Medium-well. Here's the recipe you missed:",
+  "That's delulu, bestie. The real answer:",
+  "Mid attempt. Even germanium did better. Here's the tea:",
+  "Caught in 4K being wrong.",
+  "NPC answer detected. Rebooting brain:",
+  "-50 aura. Earn it back below:",
+  "Lowkey a crashout. The fix:",
+  "Respectfully? No.",
+  "The confidence was there. The correctness was not.",
+  "Plot twist: wrong. Character development below:",
+  "Even the purple plague is disappointed."
+ ],
+ "QG": [
+  "Easy. Too easy.",
+  "That card never stood a chance.",
+  "Brain: 1. Syllabus: 0.",
+  "Another one bites the dust.",
+  "Card cleared. Aura rising.",
+  "You're lowkey scary at this.",
+  "Topper arc confirmed.",
+  "Mogged that card into retirement."
+ ],
+ "QA": [
+  "It'll be back. So will you.",
+  "Respectfully, we run it back.",
+  "Card: 1. You: 0. For now.",
+  "Character development in progress.",
+  "Even giga chads have rest days.",
+  "No stress. Revenge arc loading."
+ ],
+ "HYPE": [
+  "You're not studying. You're loading a W.",
+  "The syllabus thinks it's hard. Cute.",
+  "16 hours? Bro, giga chads need 15.",
+  "Your future self is already flexing that grade.",
+  "Silicon has a 1.1 eV bandgap. You have zero gaps.",
+  "Every page you read, the exam gets more scared.",
+  "They said it's a tough subject. They haven't met you.",
+  "You don't fear the paper. The paper fears you.",
+  "Main character arc: in progress.",
+  "Lock in. Then lock in harder.",
+  "Plot armour: equipped. Notes: loaded.",
+  "Examiner's about to see some aura they can't explain.",
+  "Purple plague? Never heard of her. (Actually yes: Al + Au.)",
+  "Touch grass after the exam. Touch syllabus now.",
+  "You're one flowchart away from being unstoppable."
+ ]
+}

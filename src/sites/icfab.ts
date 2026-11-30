@@ -1,0 +1,68 @@
+import type { SiteConfig, StageRef } from '../types';
+
+const SEC: Record<string, StageRef> = {
+  plan: 0, big: 0, c0: 0, c1: 1, c2: 3, c3: 4, c31: 5, c32: 6, c33: 8, c34: 10, c4: 'loop', c5: 9, last: 'done'
+};
+
+const site: SiteConfig = {
+  key: 'icfab',
+  railTitle: 'Where you are in the fab',
+  stages: [
+    ['Basics', 'intro · IC types · design flow'],
+    ['Crystal growth', 'Si · defects · CZ / FZ'],
+    ['Wafer', 'slice · polish · flats'],
+    ['Clean', 'cleanroom · RCA'],
+    ['Add layers', 'epitaxy · oxide · CVD · sputter'],
+    ['Pattern', 'lithography'],
+    ['Remove', 'etching'],
+    ['Dope', 'diffusion · implant'],
+    ['Wire up', 'metallization'],
+    ['Package', 'dicing · bonding · BGA'],
+    ['Next-gen', 'GAA · EUV · 3D ICs']
+  ],
+  loopRange: [4, 8],
+  stageOf: (id, h3) => {
+    if (h3 !== null) {
+      if (id === 'c1') {
+        if (/^(1|2)\./.test(h3)) return 0;
+        if (/^8\.|^Wafer flats/.test(h3)) return 2;
+        return 1;
+      }
+      if (id === 'c2') {
+        if (/^(C|D)\./.test(h3)) return 4;
+        if (/^E\./.test(h3)) return 7;
+        return 3;
+      }
+    }
+    return SEC[id] ?? null;
+  },
+  background: 'particles',
+  colors: {
+    bg: '#0b1416',
+    surface: '#122023',
+    fg: '#e2ecea',
+    muted: '#93a8a6',
+    line: '#24383b',
+    accent: '#4cc4b8',
+    accentSoft: '#12302d',
+    key: '#a3a8ff',
+    keySoft: '#1d2140',
+    warn: '#ff86b6',
+    warnSoft: '#3a1828',
+    onAccent: '#06201d'
+  },
+  fonts: {
+    display: '"Space Grotesk", system-ui, sans-serif',
+    body: '"IBM Plex Sans", system-ui, sans-serif',
+    mono: '"IBM Plex Mono", ui-monospace, monospace'
+  },
+  marquee: ['LOCK IN · NO CAP · AURA FARMING · MOG THE PAPER · ', 'ADD → PATTERN → ETCH → DOPE · REPEAT · '],
+  heroStats: [
+    { label: 'chapters', value: 13 },
+    { label: 'flowcharts', value: 31 },
+    { label: 'flashcards', value: 99 },
+    { label: 'quiz questions', value: 62 }
+  ]
+};
+
+export default site;

@@ -1,16 +1,28 @@
 # IC Fab Exam Crash Guide
 
-An interactive, single-page study guide for an IC Fabrication course, written with a dose of Gen Z humour.
+An interactive exam-prep website for an IC Fabrication course (crystals, cleanroom, deposition, lithography, etching, metallization, nMOS/CMOS, packaging, next-gen tech). Written with a dose of Gen Z humour.
 
-**Live page:** https://varuntripathi-029.github.io/ic-fab-exam-guide/
+**Live site:** https://varuntripathi-029.github.io/ic-fab-exam-guide/
 
 ## What's inside
 
-- **Study:** chapter-by-chapter notes (intro, crystals and wafers, cleanroom and doping, deposition, lithography, etching, metallization, next-gen tech, nMOS/CMOS fabrication, packaging), each with simple flowcharts, a "Giga-chad mindset" box, and "Don't get cooked" exam traps
-- **Flashcards:** 99 cards, filterable by chapter, with keyboard shortcuts
-- **Quiz:** 62 multiple-choice questions, each with an explanation
-- **Progress:** a 16-hour study plan with tick-offs, saved in your browser
+- **Study:** 13 chapters, 31 flowcharts, 99 flashcards, 62 quiz questions. Every chapter has a "Giga-chad mindset" box, "Don't get cooked" exam traps, and a vibe check
+- **Flashcards** with a 3D flip, keyboard shortcuts and chapter filters
+- **Quiz** with instant feedback and an explanation for every answer
+- **Progress** tracker for the 16-hour plan, saved in your browser
+- a scroll-tracking rail of the fab stages (crystal → wafer → clean → layers → pattern → etch → dope → metal → package)
+
+## Built with
+
+- React 19 + TypeScript + Vite
+- [React Bits](https://reactbits.dev) components: SplitText, BlurText, RotatingText, CountUp, SpotlightCard, AnimatedContent, ClickSpark, ShinyText, GradientText, Magnet, ScrollVelocity, and a crystal-lattice particle field in the hero
+- Motion and GSAP for animation, Mermaid for the flowcharts
 
 ## Run locally
 
-Open `index.html` in any browser. No build step needed. The flowcharts load Mermaid from a CDN.
+```bash
+npm install
+npm run dev
+```
+
+Every push to `main` builds and deploys to GitHub Pages through GitHub Actions.
