@@ -101,6 +101,10 @@ section.ch.closed>:not(.meta):not(.chhead){display:none}
 .kbd{font:500 .75rem var(--f-mono);border:1px solid var(--line);border-radius:4px;padding:0 5px}
 .vibe{margin:10px 0 4px;padding:10px 14px;border:1px dashed var(--accent);border-radius:10px;font-size:.98rem;background:var(--surface)}
 .vibe::before{content:"VIBE CHECK";display:block;font:600 .7rem var(--f-mono);letter-spacing:.1em;color:var(--accent);margin-bottom:2px}
+.hype{display:block;width:100%;text-align:left;margin:12px 0;padding:14px 16px;border:2px solid var(--fg);border-radius:12px;background:var(--fg);color:var(--bg);cursor:pointer;font:700 1.15rem/1.35 var(--f-display)}
+.hype:hover{transform:translateY(-1px)}
+.hype-tag{display:block;font:600 .68rem var(--f-mono);letter-spacing:.12em;color:var(--accent);margin-bottom:4px}
+.quip{min-height:1.5em;margin-top:10px;font:600 .95rem var(--f-display);color:var(--accent)}
 .decoder{margin:12px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
 .decoder summary{cursor:pointer;font:600 .92rem var(--f-display);color:var(--accent)}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
@@ -112,7 +116,8 @@ html{scroll-behavior:smooth}
 <div class="wrap">
 <div class="meta">ECL 340 · IC Fabrication · exam prep</div>
 <h1>IC Fab Exam Crash Guide</h1>
-<p class="lead">Chapter by chapter, in the same order as your PDFs. Each chapter has the <b>one idea to think with</b>, the facts you must know, a simple flowchart, and the traps examiners love. Mission: walk into the exam with unreal aura and mog the paper. No cap.</p>
+<p class="lead">Chapter by chapter, in the same order as your PDFs. Each chapter has the <b>one idea to think with</b>, the facts you must know, a simple flowchart, and the traps examiners love. Mission: walk into the exam with unreal aura and mog the paper so hard the examiner asks for your autograph. No cap.</p>
+<button class="hype" id="hype" type="button" title="Click for more hype"><span class="hype-tag">DAILY HYPE · tap for more</span><span id="hype-txt">You're not studying. You're loading a W.</span></button>
 <details class="decoder"><summary>Slang decoder (for the unc in you)</summary>
 <div class="tbl"><table>
 <tr><th>Word</th><th>Means here</th></tr>
@@ -154,7 +159,7 @@ html{scroll-behavior:smooth}
 
 <section class="ch" id="plan" style="border-top:none;margin-top:24px">
 <h2>Your 16 hours</h2>
-<p>Time follows the syllabus weight (lectures per module) and how often a topic gives long answers. For each block: read the guide section first (about 20% of the time), then skim the matching PDF slides, then say the flowchart out loud without looking.</p>
+<p>Sixteen hours. Most people waste that on reels. You're about to turn it into a grade. Time follows the syllabus weight (lectures per module) and how often a topic gives long answers. For each block: read the guide section first (about 20% of the time), then skim the matching PDF slides, then say the flowchart out loud without looking.</p>
 <div class="tbl"><table class="plan">
 <tr><th>Block</th><th>What</th><th>Time</th></tr>
 <tr><td>1</td><td>Ch0 + Ch1: classification, design flow, crystals, defects, CZ/FZ, wafers</td><td>1.5 h</td></tr>
@@ -897,7 +902,7 @@ flowchart LR
 <!-- ================= LAST HOUR ================= -->
 <section class="ch" id="last">
 <div class="meta">Final revision · 60 min</div>
-<h2>Last hour: numbers and one-liners</h2>
+<h2>Last hour: the cheat codes (legal ones)</h2>
 <div class="tbl"><table>
 <tr><th>Topic</th><th>Number to remember</th></tr>
 <tr><td>HEPA</td><td>99.99% at 0.3 µm; people cause 75% of contamination</td></tr>
@@ -957,6 +962,7 @@ flowchart LR
 <button class="btn good" id="fc-got" type="button">Ate (got it)</button>
 <button class="btn" id="fc-next" type="button">Next →</button>
 </div>
+<div class="quip" id="fc-quip" aria-live="polite"></div>
 <p class="counter" style="margin-top:10px">Keys: <span class="kbd">space</span> flip · <span class="kbd">←</span> <span class="kbd">→</span> move · <span class="kbd">1</span> again · <span class="kbd">2</span> got it</p>
 </div>
 
@@ -998,17 +1004,17 @@ const CH=[
 ];
 const chName=id=>(CH.find(c=>c.id===id)||{}).name||id;
 const VIBE={
- c0:"A vacuum tube burns 50 W for ONE switch. A 2 g memory card holds a trillion bits. That's not a comparison, that's a mogging. Moore's law is just transistors looksmaxxing every 18–24 months.",
- c1:"Silicon is the giga chad of semiconductors: grows its own oxide, dirt cheap, survives 150 °C. Germanium's oxide dissolves in water, which is a massive L. CZ is the sigma grindset mass-production king; FZ is the ultra-pure rich kid that can't go past 150 mm.",
- c2:"Humans cause 75% of the contamination, bestie. You ARE the problem. RCA clean is a skincare routine for wafers: SC1 cleanser, HF exfoliate, SC2 removes the metal ick. Dry oxide is tuff (high breakdown), so it gets the gate. Wet oxide is fast but mid, so it gets the field. Implantation is main-character doping; diffusion is unc tech but still goated for deep junctions.",
- c3:"Evaporation shoots atoms like a sniper: straight lines, shadows everywhere, sidewalls left on read. Sputtering is atomic billiards and covers sidewalls way better. Sputtering mogs evaporation, no cap. PECVD is the chill one at 200–350 °C so the aluminium doesn't crash out.",
- c31:"Lithography is taking a selfie of the mask on silicon. Smaller wavelength = more aura (436 → 13.5 nm is a full glow-up). Positive resist: exposed part leaves the group chat. Negative resist: exposed part stays, but swells (bloated era).",
- c32:"Wet etch is cheap and selective but goes in every direction like a crashout. Ion milling goes straight down but eats everything, zero chill. RIE has chemistry AND direction. RIE has rizz. Let him cook.",
- c33:"Aluminium is lowkey the OG wire: sticks well, easy to deposit. But Al + Au = purple plague, a toxic relationship. Push too much current and electromigration has your metal atoms packing up and leaving.",
- c34:"Planar transistors got cooked at an 11 Å oxide. Atoms don't scale, fr. So the industry went 3D: FinFET → GAA → CFET. A 3D IC is Taipei 101; a 2D chip is the old low-rise. An EUV scanner costs $200M and uses mirrors because every lens just eats the light. Delulu? No, that's real.",
- c4:"Same litho loop on repeat, it's giving NPC routine, but the ORDER of the masks is the whole exam. nMOS = 4 masks, CMOS = 6. The poly gate self-aligns because it doesn't melt. Tuff material.",
- c5:"A bare die is fragile and needs a bodyguard. Packaging glow-up arc: through-hole (unc) → SMT → BGA → flip-chip (literally flipped) → WLCSP (packaged before dicing, big brain). Ultrasonic bonding at 25 °C is the most chill one in the room.",
- last:"Final boss fight. Lock in these numbers, walk in with aura, walk out with a W. Anyone who skipped this hour is cooked."
+ c0:"Warm-up chapter. Literally free marks. A vacuum tube needed 50 W to flip ONE bit; a 2 g memory card casually holds a trillion. The tube didn't lose, it got deleted. Moore's law is transistors hitting the gym every 18–24 months and coming back half the size. You're already ahead of everyone who skipped this.",
+ c1:"Silicon walked into the semiconductor party, grew its own oxide on the spot, survived 150 °C, and cost less than everyone else. Germanium's oxide dissolves in WATER. Bro got washed. Literally. CZ is the 300 mm mass-production giga chad; FZ is the ultra-pure nepo baby that physically can't get bigger than 150 mm. Learn the 4 wafer flats and you're one of 5 people in the hall who know them.",
+ c2:"The biggest chapter, so this is where toppers are made. Fun fact: humans cause 75% of cleanroom contamination. You are the dust. RCA clean is a 3-step skincare routine for a wafer that has better skin than you. Dry oxide is the tuff one that guards the gate; wet oxide is fast and sloppy, so it gets stuck on field duty. Ion implantation hits dopants at 200 keV with surgical aim; diffusion is the unc who still shows up for deep junctions and somehow still wins.",
+ c3:"Evaporation fires atoms in dead-straight lines and leaves sidewalls on read. Sputtering plays atomic billiards and actually covers the walls. Sputtering doesn't just beat evaporation, it sends it back to the lobby. Meanwhile PECVD runs at 200–350 °C so the aluminium doesn't melt down mid-semester. Know these four CVD types and the examiner can't touch you.",
+ c31:"Lithography is just taking a selfie of the mask on silicon, except the camera costs more than your entire bloodline. Smaller wavelength = more aura: 436 nm → 13.5 nm is the hardest glow-up in engineering. Positive resist: exposed part gets kicked out of the group chat. Negative resist: exposed part stays, then swells up like it skipped leg day.",
+ c32:"Wet etch is cheap and selective but spreads in every direction like gossip. Ion milling goes straight down and destroys everything in its path, zero loyalty. RIE has chemistry AND aim. RIE has rizz. RIE gets the girl. Then Bosch shows up, drills 100 µm straight down and leaves scallops as a signature. Disrespectful. Iconic.",
+ c33:"Short chapter, easy marks, don't fumble it. Aluminium is the OG wire: sticks well, easy to deposit, no drama. Then it meets gold and they form purple plague. The most toxic relationship in electronics. Push too much current and electromigration has your metal atoms literally packing their bags and moving out.",
+ c34:"Planar transistors hit an 11 Å oxide and the atoms said 'nah, we don't scale'. So engineers stopped going smaller and started going TALLER: FinFET → GAA → CFET. A 3D IC is Taipei 101; your 2D chip is a single-storey chai stall. EUV machines cost $200M, vaporise 50,000 tin droplets a second, and still need mirrors because lenses can't handle the aura.",
+ c4:"This is the chapter that separates the chads from the NPCs. It's the same 6-step litho loop on repeat, but the ORDER of the masks is worth half the paper. nMOS = 4 masks. CMOS = 6. Say it in your sleep. Poly gate self-aligns because it doesn't melt. Draw neat cross-sections and the examiner will lowkey want to frame your answer sheet.",
+ c5:"A bare die is fragile and needs a bodyguard with a PCB licence. Packaging's glow-up arc: through-hole (boomer) → SMT → BGA → flip-chip (did a full backflip) → WLCSP (packaged the whole wafer before cutting it, galaxy brain). Ultrasonic bonding works at 25 °C, the only one in the room that never breaks a sweat. Final chapter. You're basically done. Act like it.",
+ last:"Final boss. One hour stands between you and full aura. Lock in these numbers, redraw the flowcharts, and walk into that hall like you designed the syllabus. Anyone who skipped this hour is already cooked; you're not anyone."
 };
 
 /* ---------- FLASHCARDS ---------- */
@@ -1247,8 +1253,11 @@ function showCard(){
 }
 function flip(){if(deck.length){flipped=!flipped;showCard()}}
 function move(d){if(!deck.length)return;pos=(pos+d+deck.length)%deck.length;flipped=false;showCard()}
-function got(){if(!deck.length)return;deck.splice(pos,1);if(pos>=deck.length)pos=0;flipped=false;showCard()}
-function again(){if(!deck.length)return;const x=deck.splice(pos,1)[0];deck.push(x);if(pos>=deck.length)pos=0;flipped=false;showCard()}
+const QG=["Easy. Too easy.","That card never stood a chance.","Brain: 1. Syllabus: 0.","Another one bites the dust.","Card cleared. Aura rising.","You're lowkey scary at this.","Topper arc confirmed.","Mogged that card into retirement."];
+const QA=["It'll be back. So will you.","Respectfully, we run it back.","Card: 1. You: 0. For now.","Character development in progress.","Even giga chads have rest days.","No stress. Revenge arc loading."];
+const quip=a=>{document.getElementById("fc-quip").textContent=a[Math.floor(Math.random()*a.length)]};
+function got(){if(!deck.length)return;deck.splice(pos,1);if(pos>=deck.length)pos=0;flipped=false;quip(QG);showCard()}
+function again(){if(!deck.length)return;const x=deck.splice(pos,1)[0];deck.push(x);if(pos>=deck.length)pos=0;flipped=false;quip(QA);showCard()}
 fcSel.addEventListener("change",buildDeck);
 document.getElementById("fc-card").addEventListener("click",flip);
 document.getElementById("fc-prev").addEventListener("click",()=>move(-1));
@@ -1271,8 +1280,8 @@ buildDeck();
 const qzSel=document.getElementById("qz-ch"); fillSelect(qzSel,QZ);
 const area=document.getElementById("qz-area");
 let qs=[],qi=0,score=0,wrong=[];
-const WINS=["W. No cap.","Ate that. Zero crumbs.","Giga chad answer.","Tuff. +100 aura.","Goated response fr.","Main character energy.","You mogged that question.","Let him cook. He cooked."];
-const LS=["L. Bro got mogged.","Cooked. Read the why:","That's delulu, bestie.","Mid attempt. Here's the tea:","Caught in 4K being wrong.","NPC answer detected.","-50 aura. Redemption below:","Lowkey a crashout. The fix:"];
+const WINS=["W. Was there ever any doubt?","Ate that. Zero crumbs. Examiner shaking.","Giga chad answer. The professor felt that.","Tuff. +100 aura. Don't let it go to your head (let it).","Goated. Write that on your forehead.","Main character energy. The other options were extras.","You mogged that question so hard it apologised.","Let him cook. He cooked. He plated. Michelin star.","Too easy. Next.","Certified topper behaviour.","That wasn't an answer, that was a flex.","Silicon itself would be proud."];
+const LS=["L. Bro got mogged by a multiple-choice question.","Cooked. Medium-well. Here's the recipe you missed:","That's delulu, bestie. The real answer:","Mid attempt. Even germanium did better. Here's the tea:","Caught in 4K being wrong.","NPC answer detected. Rebooting brain:","-50 aura. Earn it back below:","Lowkey a crashout. The fix:","Respectfully? No.","The confidence was there. The correctness was not.","Plot twist: wrong. Character development below:","Even the purple plague is disappointed."];
 const best=store.get("best",{});
 function startQuiz(list){
   qs=list||QZ.filter(q=>qzSel.value==="all"||q[0]===qzSel.value).slice();
@@ -1303,7 +1312,7 @@ function endQuiz(){
   const key=qzSel.value, pct=qs.length?Math.round(score/qs.length*100):0;
   if(!wrong.length||qs.length>=3){ if((best[key]||0)<pct){best[key]=pct;store.set("best",best)} }
   document.getElementById("qz-count").textContent="";
-  area.innerHTML='<div class="qbox"><div class="meta">Result</div><div class="score">'+score+' / '+qs.length+'</div><p>'+(pct>=80?"Giga chad behaviour. Aura farmed. Move to the next chapter, you're him.":pct>=50?"Mid. Not cooked, not tuff. Re-read the 'Don't get cooked' and mindset boxes, then run back the misses.":"Bro is cooked fr. No shame: re-read this chapter, then run it back. Comeback arc loading.")+'</p><div class="row"></div></div>';
+  area.innerHTML='<div class="qbox"><div class="meta">Result</div><div class="score">'+score+' / '+qs.length+'</div><p>'+(pct===100?"PERFECT SCORE. Absolute giga chad. The syllabus should be studying YOU. Go flex on the group chat, then next chapter.":pct>=80?"Giga chad behaviour. Aura farmed. You're him. Next chapter, and try not to get too arrogant (too late).":pct>=50?"Mid. Not cooked, not tuff. Somewhere in between, like lukewarm chai. Re-read the 'Don't get cooked' boxes and run back the misses.":"Bro is cooked fr. Well done, even. But every legend has a flop era. Re-read this chapter, run it back, comeback arc loading.")+'</p><div class="row"></div></div>';
   const row=area.querySelector(".row");
   if(wrong.length){const r=document.createElement("button");r.className="btn primary";r.type="button";r.textContent="Retry the "+wrong.length+" I missed";const w=wrong.slice();r.addEventListener("click",()=>startQuiz(w));row.appendChild(r)}
   const a=document.createElement("button");a.className="btn";a.type="button";a.textContent="New quiz";a.addEventListener("click",()=>startQuiz());row.appendChild(a);
@@ -1333,6 +1342,9 @@ document.getElementById("reset").addEventListener("click",function(){
   done={};Object.keys(best).forEach(k=>delete best[k]);store.set("done",done);store.set("best",best);syncDone();renderProgress();m.textContent="Progress cleared.";
 });
 
+const HYPE=["You're not studying. You're loading a W.","The syllabus thinks it's hard. Cute.","16 hours? Bro, giga chads need 15.","Your future self is already flexing that grade.","Silicon has a 1.1 eV bandgap. You have zero gaps.","Every page you read, the exam gets more scared.","They said it's a tough subject. They haven't met you.","You don't fear the paper. The paper fears you.","Main character arc: in progress.","Lock in. Then lock in harder.","Plot armour: equipped. Notes: loaded.","Examiner's about to see some aura they can't explain.","Purple plague? Never heard of her. (Actually yes: Al + Au.)","Touch grass after the exam. Touch syllabus now.","You're one flowchart away from being unstoppable."];
+let hi=0;
+document.getElementById("hype").addEventListener("click",()=>{hi=(hi+1+Math.floor(Math.random()*(HYPE.length-1)))%HYPE.length;document.getElementById("hype-txt").textContent=HYPE[hi]});
 syncDone();
 setMode("study");
 })();
