@@ -7,6 +7,7 @@ An interactive exam-prep website for an IC Fabrication course (crystals, cleanro
 ## What's inside
 
 - **Study:** 13 chapters, 31 flowcharts, 99 flashcards, 62 quiz questions. Every chapter has a "Giga-chad mindset" box, "Don't get cooked" exam traps, and a vibe check
+- **Slide figures:** 97 diagrams from the course PDFs, placed under the topic they explain; click any to zoom
 - **Flashcards** with a 3D flip, keyboard shortcuts and chapter filters
 - **Quiz** with instant feedback and an explanation for every answer
 - **Progress** tracker for the 16-hour plan, saved in your browser
