@@ -543,6 +543,10 @@
      "html": "<h3>D. Thermal oxidation</h3>\n<ul>\n<li>Si + O → SiO₂. It happens even at room temperature, giving a <b>native oxide of about 2 nm</b>.</li>\n<li>For thick oxide, O must <b>diffuse through the oxide already grown</b>, so we heat to <b>800–1200 °C</b> in a quartz furnace.</li>\n<li>It consumes silicon: <b>Si used</b> \\(\\approx 0.45 \\times t_{\\mathrm{ox}}\\). About 45% of the oxide sits below the original surface.</li>\n</ul>\n<div class=\"tbl\"><table>\n<tr><th>Dry: Si + O₂ → SiO₂</th><th>Wet: Si + 2H₂O → SiO₂ + 2H₂</th></tr>\n<tr><td>Slow</td><td>Fast (H₂O diffuses faster and is more soluble in SiO₂)</td></tr>\n<tr><td>Denser, <b>higher breakdown voltage</b>: used for <b>gate oxide</b></td><td>Trapped OH⁻ weakens it, lower breakdown, more dopant diffusion: used for <b>thick field oxide</b></td></tr>\n<tr><td></td><td>Water impurities are fixed by <b>pyrogenic steam</b> (burn H₂ + O₂ to make ultra-pure water)</td></tr>\n</table></div>\n<p><b>Deal–Grove model:</b> \\(t_{\\mathrm{ox}}^2 + A\\,t_{\\mathrm{ox}} = B\\,(t + \\tau)\\). A and B depend on temperature, orientation and wet/dry. Valid for 700–1300 °C, 0.2–1 atm, 0.03–2 µm. τ corrects for fast initial growth, because the model is wrong below ~20–30 nm. Thin oxide: \\(t_{\\mathrm{ox}} \\approx \\dfrac{B}{A}\\,t\\) (linear, reaction-limited). Thick oxide: \\(t_{\\mathrm{ox}}^2 \\approx B\\,t\\) (parabolic, diffusion-limited). In practice you read from charts.</p>"
     },
     {
+     "type": "html",
+     "html": "<h3>Oxidation time numerical (Deal–Grove, solved for t)</h3><p>Rearrange \\(x^2 + A x = B(t + \\tau)\\):</p>\\[t = \\dfrac{x^2 + A\\,x}{B} - \\tau\\]<ul><li>Read <b>A</b> (µm), <b>B</b> (µm²/h) and <b>τ</b> (h) from the <b>wet</b> or <b>dry</b> table at your temperature. Put x in <b>µm</b> (150 nm = 0.15 µm), and t comes out in <b>hours</b>.</li><li><b>τ</b> is the \"head start\" from the initial oxide (dry has τ ≠ 0, wet τ = 0). <b>B/A</b> = linear rate constant (thin oxides), <b>B</b> = parabolic rate constant (thick oxides).</li><li>Sanity check: <b>wet is ~10–20× faster</b> than dry at the same temperature.</li></ul>"
+    },
+    {
      "type": "figures",
      "items": [
       {
@@ -579,6 +583,15 @@
     {
      "type": "html",
      "html": "<ul>\n<li>Predep sources: <b>solid</b> (B or P puck, spin-on glass) · <b>liquid</b> (<b>POCl₃</b> \"pockle\", <b>BBr₃</b>; N₂ bubbled through) · <b>gas</b> (<b>AsH₃</b> arsine, <b>PH₃</b> phosphine, <b>B₂H₆</b> diborane; lethal at &lt;1 ppm).</li>\n</ul>"
+    },
+    {
+     "type": "html",
+     "html": "<h3>Fick's laws: the maths behind diffusion</h3><p>Diffusion = atoms wander from <b>crowded</b> (high concentration) to <b>empty</b> (low concentration), like a drop of ink spreading in water.</p><div class=\"tbl\"><table><tr><th></th><th>Equation</th><th>Use it when</th></tr><tr><td><b>Fick's 1st law</b></td><td>\\(J = -D\\,\\dfrac{dC}{dx}\\)</td><td><b>steady state</b>: concentration doesn't change with time (e.g. O₂ flowing through a fixed oxide layer). For a straight-line profile: \\(J = D\\,\\dfrac{C_1 - C_2}{L}\\)</td></tr><tr><td><b>Fick's 2nd law</b></td><td>\\(\\dfrac{\\partial C}{\\partial t} = D\\,\\dfrac{\\partial^2 C}{\\partial x^2}\\)</td><td><b>non-steady state</b>: the profile changes with time (predeposition and drive-in of dopants)</td></tr><tr><td><b>Diffusivity (Arrhenius)</b></td><td>\\(D = D_0\\, e^{-E_a/kT}\\)</td><td>D shoots up with temperature (that's why diffusion needs 1000–1200 °C)</td></tr></table></div><ul><li><b>J</b> = flux (atoms per cm² per second) · <b>D</b> = diffusivity (cm²/s, how fast atoms spread) · <b>C</b> = concentration (atoms/cm³) · minus sign: atoms flow <b>downhill</b>.</li><li><b>E<sub>a</sub></b> = activation energy (the energy \"hop\" an atom needs) · <b>k</b> = 8.617×10⁻⁵ eV/K (use <b>R</b> = 8.314 J/mol·K if E<sub>a</sub> is per mole) · <b>T</b> in <b>kelvin</b>.</li><li><b>What controls D</b>: temperature (biggest), activation energy, the dopant (size, charge), the host material and its crystal structure, defects/vacancies, and concentration.</li><li>Profiles: constant-source predep gives an <b>erfc</b> profile; limited-source drive-in gives a <b>Gaussian</b>; diffusion length ≈ \\(2\\sqrt{Dt}\\).</li></ul>"
+    },
+    {
+     "type": "think",
+     "label": "Flux numerical in 3 lines",
+     "html": "(1) find D: \\(D = D_0 e^{-E_a/kT}\\), T in K. (2) flux: \\(J = D\\,(C_1 - C_2)/L\\), with <b>L in cm</b> (1 µm = 10⁻⁴ cm). (3) atoms through area A in time t: \\(N = J \\cdot A \\cdot t\\), with <b>t in seconds</b> (1 h = 3600 s). Units are where marks die."
     },
     {
      "type": "figures",
@@ -849,7 +862,7 @@
     },
     {
      "type": "html",
-     "html": "<h3>Photoresist</h3>\n<p>Made of <b>resin</b> + <b>solvent</b> (sets viscosity) + <b>photoactive compound (PAC)</b>. UV breaks bonds and the resist chemically changes.</p>\n<div class=\"tbl\"><table>\n<tr><th>Positive resist</th><th>Negative resist</th></tr>\n<tr><td>Exposed area <b>dissolves</b> in developer. Pattern = copy of the mask</td><td>Exposed area <b>hardens / stays</b>. Pattern = inverse of the mask</td></tr>\n<tr><td>Poor adhesion to Si/SiO₂ (water film), so use <b>HMDS</b> adhesion promoter</td><td><b>Swelling</b> in developer limits resolution</td></tr>\n<tr><td>Diffraction: image is <b>inset</b> under the mask edge</td><td>Diffraction: image <b>extends</b> under the mask edge</td></tr>\n</table></div>\n<p>Problems: <b>diffraction/divergence</b> (light leaks under the mask edge, worse with over-exposure); <b>topography</b> (viscous resist isn't conformal, so it is over-exposed on steps and under-exposed beside them); <b>reflections</b> from the wafer and metal.</p>"
+     "html": "<h3>Photoresist</h3>\n<p>Made of <b>resin</b> + <b>solvent</b> (sets viscosity) + <b>photoactive compound (PAC)</b>. UV breaks bonds and the resist chemically changes.</p>\n<div class=\"tbl\"><table>\n<tr><th>Positive resist</th><th>Negative resist</th></tr>\n<tr><td>Exposed area <b>dissolves</b> in developer. Pattern = copy of the mask</td><td>Exposed area <b>hardens / stays</b>. Pattern = inverse of the mask</td></tr>\n<tr><td>Poor adhesion to Si/SiO₂ (water film), so use <b>HMDS</b> adhesion promoter</td><td><b>Swelling</b> in developer limits resolution</td></tr>\n<tr><td>Diffraction: image is <b>inset</b> under the mask edge</td><td>Diffraction: image <b>extends</b> under the mask edge</td></tr><tr><td><b>Resolution: better</b> (no swelling), so used for fine features</td><td><b>Resolution: worse</b> (swells), ~2 µm and up</td></tr><tr><td>Uses: modern <b>VLSI / CMOS</b> patterning, fine lines</td><td>Uses: older / cheaper processes, PCBs, MEMS, where adhesion and chemical toughness matter more than resolution</td></tr>\n</table></div>\n<p>Problems: <b>diffraction/divergence</b> (light leaks under the mask edge, worse with over-exposure); <b>topography</b> (viscous resist isn't conformal, so it is over-exposed on steps and under-exposed beside them); <b>reflections</b> from the wafer and metal.</p>"
     },
     {
      "type": "figures",
@@ -933,6 +946,11 @@
     {
      "type": "html",
      "html": "<h3>Key terms</h3>\n<ul>\n<li><b>Undercut</b>: how far the etch goes sideways under the resist.</li>\n<li><b>Anisotropy</b>: \\(A = 1 - \\dfrac{R_{\\mathrm{lateral}}}{R_{\\mathrm{vertical}}}\\). A = 1 is perfectly vertical; A = 0 is isotropic.</li>\n<li><b>Etch rate</b>: 10s–100s of nm/min. <b>Loading</b>: lots of exposed material → reactant used up → slower.</li>\n<li><b>Selectivity</b>: ratio of etch rates. Si:SiO₂ = 20:1 means Si etches 20× faster. Wet is very selective; dry is less.</li>\n<li>Use ~10% <b>over-etch</b>. Endpoint clues: colour change; Si is hydrophobic while SiO₂ is hydrophilic.</li>\n</ul>"
+    },
+    {
+     "type": "think",
+     "label": "Undercut numerical in 3 lines",
+     "html": "(1) time to etch through: \\(t = \\dfrac{h_f}{v_v}\\). (2) undercut: \\(l = v_l \\cdot t\\). (3) \\(A_f = 1 - \\dfrac{v_l}{v_v}\\). Then say it: A = 0 isotropic, A = 1 fully anisotropic, in between = <b>partially anisotropic</b> (typical of wet etching of amorphous films)."
     },
     {
      "type": "figures",
@@ -1461,6 +1479,10 @@
        "source": "Ch 5 Packaging · page 21"
       }
      ]
+    },
+    {
+     "type": "html",
+     "html": "<h3>Packaging levels, encapsulation, heat and reliability</h3><div class=\"tbl\"><table><tr><th>Level</th><th>What</th></tr><tr><td>0</td><td>the bare die (on-chip wiring, bond pads)</td></tr><tr><td>1</td><td>die in its <b>package</b> (wire bond / flip-chip into QFP, BGA, CSP…)</td></tr><tr><td>2</td><td>package soldered onto the <b>PCB</b> (SMT or through-hole)</td></tr><tr><td>3</td><td>PCB plugged into the <b>system</b> (motherboard, backplane, enclosure)</td></tr></table></div><ul><li><b>Die attach</b>: glue the die down with <b>epoxy</b> (cheap, conductive with Ag filler), <b>solder</b> (good heat path) or <b>eutectic Au–Si</b> (best heat/strength).</li><li><b>Encapsulation</b>: <b>transfer-molded epoxy</b> (plastic, cheap, most common) or <b>hermetic</b> ceramic/metal (military, space). Flip-chip gets <b>underfill</b> epoxy under the die so the bumps don't crack.</li><li><b>Thermal management</b>: heat path die → die attach → <b>heat spreader / lid</b> → <b>thermal interface material (TIM)</b> → <b>heat sink</b> (+ fan); in the PCB, <b>thermal vias</b> and copper planes. Flip-chip has the shortest heat path.</li><li><b>Reliability</b>: package must survive <b>thermal cycling</b> (CTE mismatch cracks joints), <b>moisture</b> (corrosion, \"popcorning\" during reflow), <b>electromigration</b>, mechanical shock.</li><li><b>Performance</b>: shorter interconnects (flip-chip, BGA, WLCSP) mean less <b>R, L, C</b>, so faster signals and cleaner power; more I/O; smaller products (phones use WLCSP/BGA, industrial uses QFP/through-hole for ruggedness).</li></ul>"
     }
    ]
   },
@@ -1605,6 +1627,10 @@
     {
      "type": "html",
      "html": "<div class=\"tbl\"><table>\n<tr><th>Topic</th><th>Number to remember</th></tr>\n<tr><td>HEPA</td><td>99.99% at 0.3 µm; people cause 75% of contamination</td></tr>\n<tr><td>SC1 / SC2 / HF / Piranha</td><td>1:1:5 NH₄OH / 1:1:6 HCl / 1:50–1:100 15 s / 3:1–4:1 H₂SO₄; 75–80 °C, 10 min</td></tr>\n<tr><td>Oxidation</td><td>800–1200 °C; native ~2 nm; 0.45 × t<sub>ox</sub> Si consumed</td></tr>\n<tr><td>Diffusion drive-in</td><td>1000–1200 °C</td></tr>\n<tr><td>Ion implant</td><td>10–200 keV, 10⁻⁵–10⁻⁷ torr, ±1%, 10¹¹–10¹⁸ cm⁻³, resist OK below 120 °C</td></tr>\n<tr><td>MBE</td><td>UHV, ~1 monolayer/s, substrate ~600 °C, PBN to 1400 °C, RHEED</td></tr>\n<tr><td>SPE regrowth</td><td>&gt;600 °C</td></tr>\n<tr><td>Evaporation</td><td>≤10⁻⁶ torr</td></tr>\n<tr><td>Sputtering</td><td>1–100 mtorr Ar, RF 13.56 MHz, target–wafer &lt;10 cm</td></tr>\n<tr><td>LPCVD / PECVD</td><td>450–650 °C / 200–350 °C; Al melts at 660 °C, so keep &lt;450 °C after Al</td></tr>\n<tr><td>Litho λ</td><td>436 g · 365 i · 248 KrF · 193 ArF · 13.5 EUV</td></tr>\n<tr><td>Spin / bakes</td><td>2000–6000 rpm; soft 90–110 °C; hard 110–130 °C</td></tr>\n<tr><td>Proximity gap</td><td>10–50 µm → 2–3 µm features; steppers 5:1, 10:1</td></tr>\n<tr><td>KOH</td><td>(100) 400× faster than (111)</td></tr>\n<tr><td>Etch pressures</td><td>high-P plasma 0.1–10 torr · RIE 1–100 mtorr · ion mill 0.01–1 mtorr</td></tr>\n<tr><td>nMOS</td><td>4 masks; 1 µm / 0.1 µm / 1–2 µm / 1 µm</td></tr>\n<tr><td>CMOS</td><td>6 masks; \\(\\lambda = f/2\\); min \\(W/L = 4\\lambda/2\\lambda\\)</td></tr>\n<tr><td>CSP</td><td>≤1.2× die area</td></tr>\n<tr><td>Wire bond temps</td><td>TC 300–500 °C · US 25 °C · TS 100–240 °C</td></tr>\n</table></div>\n<h3>Likely long questions (practise the flowchart for each)</h3>\n<ol class=\"q\">\n<li>Explain the CZ method with a diagram. Compare CZ and FZ.</li>\n<li>Classify crystal defects. Differentiate Schottky and Frenkel.</li>\n<li>Describe RCA cleaning. Why each step?</li>\n<li>What is epitaxy? Why is it used? Explain MBE (or LPE / CVD).</li>\n<li>Dry vs wet oxidation. Deal–Grove model.</li>\n<li>Diffusion vs ion implantation, with profiles. Draw the ion implanter.</li>\n<li>Evaporation vs sputtering. RF and magnetron sputtering.</li>\n<li>Compare APCVD, LPCVD and PECVD.</li>\n<li>Photolithography steps. Positive vs negative resist. Contact, proximity and projection printing.</li>\n<li>Wet vs dry etching. RIE. Bosch process. Anisotropy and selectivity.</li>\n<li>Requirements and problems of metallization.</li>\n<li>nMOS fabrication with neat cross-sections. CMOS n-well process.</li>\n<li>Wire bonding methods. FC-BGA vs wire-bond BGA. WLCSP and its advantages.</li>\n<li>GAA vs FinFET, EUV, chiplets / 2.5D / 3D, SiC and GaN.</li>\n</ol>"
+    },
+    {
+     "type": "html",
+     "html": "<h3>The 3 numerical types this paper uses</h3><ul><li><b>Diffusion flux</b> (Ch 2): \\(D = D_0 e^{-E_a/kT}\\) → \\(J = D\\,\\dfrac{C_1 - C_2}{L}\\) → \\(N = J\\,A\\,t\\).</li><li><b>Oxidation time</b> (Ch 2): \\(t = \\dfrac{x^2 + A x}{B} - \\tau\\), constants from the wet/dry table.</li><li><b>Etch undercut</b> (3.2): \\(t = h_f/v_v\\), \\(l = v_l t\\), \\(A_f = 1 - v_l/v_v\\).</li></ul>"
     },
     {
      "type": "think",
@@ -2179,6 +2205,36 @@
    "c5",
    "WLP drawbacks?",
    "High I/O needs tiny balls and an expensive dense PCB. Good AND bad dies all get packaged."
+  ],
+  [
+   "c2",
+   "Fick's 1st law?",
+   "J = −D dC/dx. Steady state: concentration profile not changing with time. Flux ∝ concentration gradient."
+  ],
+  [
+   "c2",
+   "Fick's 2nd law?",
+   "∂C/∂t = D ∂²C/∂x². Non-steady state: profile changes with time (predep, drive-in)."
+  ],
+  [
+   "c2",
+   "Arrhenius form of diffusivity?",
+   "D = D₀ e^(−Eₐ/kT). T in kelvin. D rises sharply with temperature."
+  ],
+  [
+   "c2",
+   "Deal–Grove solved for time?",
+   "t = (x² + A·x)/B − τ. x in µm, B in µm²/h → t in hours. Wet τ = 0."
+  ],
+  [
+   "c32",
+   "Undercut and anisotropy from etch rates?",
+   "t = h/v_v; lateral l = v_l·t; A = 1 − v_l/v_v."
+  ],
+  [
+   "c5",
+   "Four packaging levels?",
+   "0 die · 1 die in package · 2 package on PCB · 3 PCB in system."
   ]
  ],
  "QZ": [
@@ -2989,5 +3045,144 @@
   "Purple plague? Never heard of her. (Actually yes: Al + Au.)",
   "Touch grass after the exam. Touch syllabus now.",
   "You're one flowchart away from being unstoppable."
- ]
+ ],
+ "PYQ": {
+  "paper": "ECL-340 · IC Fabrication · End Sem · 02/12/2025 · 100 marks",
+  "qs": [
+   {
+    "no": "Q1",
+    "marks": "8",
+    "parts": [
+     [
+      "How does ion implantation differ from thermal diffusion?",
+      "8",
+      "<div class=\"tbl\"><table><tr><th></th><th>Thermal diffusion</th><th>Ion implantation</th></tr><tr><td>How</td><td>dopant atoms wander in from a high-concentration surface source in a furnace</td><td>dopant ions accelerated (10–200 keV), mass-separated and shot into the wafer</td></tr><tr><td>Temperature</td><td>high, 1000–1200 °C</td><td>near room temp, so <b>photoresist can be the mask</b></td></tr><tr><td>Profile</td><td>peak <b>at the surface</b> (erfc / Gaussian)</td><td>peak <b>below the surface</b> at R<sub>p</sub> (Gaussian, spread ΔR<sub>p</sub>)</td></tr><tr><td>Control</td><td>poor dose and depth control</td><td><b>±1%</b> dose, precise depth, 10¹¹–10¹⁸ cm⁻³</td></tr><tr><td>Damage</td><td>none</td><td>lattice damage → needs <b>anneal</b></td></tr><tr><td>Lateral spread</td><td>large (spreads sideways under mask)</td><td>small</td></tr><tr><td>Throughput / cost</td><td>batch of ~200 wafers, cheap</td><td>one wafer at a time, expensive</td></tr><tr><td>Best for</td><td>deep junctions</td><td>shallow junctions, V<sub>T</sub> adjust (modern CMOS)</td></tr></table></div><p>Draw both profiles (concentration vs depth): diffusion falls from the surface; implant is a bell curve inside.</p>"
+     ]
+    ]
+   },
+   {
+    "no": "Q2",
+    "marks": "15",
+    "parts": [
+     [
+      "Construct and explain the fabrication of a CMOS device (n-well process), all major steps.",
+      "15",
+      "<div class=\"chain\"><span>p-substrate</span><i>→</i><span>Oxidise</span><i>→</i><span>Mask 1: n-well (implant/diffuse As or P)</span><i>→</i><span>Thin gate oxide + CVD poly</span><i>→</i><span>Mask 2: poly gates</span><i>→</i><span>Mask 3: n⁺ S/D + well tap</span><i>→</i><span>Mask 4: p⁺ S/D + substrate tap</span><i>→</i><span>Mask 5: contacts (field oxide, etch cuts)</span><i>→</i><span>Mask 6: metal (sputter Al, pattern)</span><i>→</i><span>Passivation</span></div><ul><li>Each mask runs the same loop: <b>coat resist → expose → develop → etch → strip</b>.</li><li><b>n-well</b> gives the pMOS an n-type body; nMOS sits in the p-substrate.</li><li><b>Self-aligned gate</b>: poly blocks the S/D implant, so S/D line up exactly with the gate; poly survives later high-temperature steps (metal would melt).</li><li><b>Taps</b>: n⁺ ties the well to V<sub>DD</sub>, p⁺ ties the substrate to GND (ohmic, not Schottky).</li><li>Finish with a <b>passivation</b> layer (SiO₂ / Si₃N₄) and open bond pads.</li></ul><p>Draw the final cross-section: p-sub with n-well; nMOS (n⁺ S/D, poly gate) on the left, pMOS (p⁺ S/D) in the well on the right, field oxide between, Al contacts to V<sub>DD</sub>, GND and output.</p>"
+     ]
+    ]
+   },
+   {
+    "no": "Q3",
+    "marks": "15",
+    "parts": [
+     [
+      "State Fick's 1st and 2nd laws, when each applies, and what governs diffusivity.",
+      "6",
+      "<ul><li><b>1st law</b>: \\(J = -D\\,\\dfrac{dC}{dx}\\). Flux is proportional to the concentration gradient. Applies at <b>steady state</b> (profile fixed in time), e.g. gas through a membrane/oxide.</li><li><b>2nd law</b>: \\(\\dfrac{\\partial C}{\\partial t} = D\\,\\dfrac{\\partial^2 C}{\\partial x^2}\\). Applies when the profile <b>changes with time</b>: predeposition (constant source → erfc) and drive-in (limited source → Gaussian).</li><li><b>Diffusivity</b> \\(D = D_0 e^{-E_a/kT}\\) depends on: temperature (strongest), activation energy, diffusing species (size, charge), host material and crystal structure, defects/vacancies, concentration.</li></ul>"
+     ],
+     [
+      "O₂ through SiO₂: L = 2 µm, C₁ = 1.5×10¹⁹, C₂ = 0.5×10¹⁹ cm⁻³. (1) D at 1000 K",
+      "3",
+      "<p><b>D₀ and E<sub>a</sub> are not given, so state an assumption</b> (the paper says \"assume standard values\"). Standard values for O₂ in SiO₂: <b>D₀ = 2.7×10⁻⁴ cm²/s, E<sub>a</sub> = 1.16 eV</b>.</p>\\[\\begin{aligned}\\dfrac{E_a}{kT} &= \\dfrac{1.16}{8.617\\times10^{-5}\\times 1000} = 13.46 \\\\ D &= 2.7\\times10^{-4}\\times e^{-13.46} \\\\ &= 2.7\\times10^{-4}\\times 1.42\\times10^{-6} \\\\ &\\approx 3.85\\times10^{-10}\\ \\text{cm}^2/\\text{s}\\end{aligned}\\]<p>(If your class used other D₀/E<sub>a</sub>, the method is identical; plug those in.)</p>"
+     ],
+     [
+      "(2) Steady-state flux J",
+      "3",
+      "\\[\\begin{aligned}J &= D\\,\\dfrac{C_1 - C_2}{L} = 3.85\\times10^{-10}\\times\\dfrac{1.0\\times10^{19}}{2\\times10^{-4}} \\\\ &\\approx 1.92\\times10^{13}\\ \\text{atoms/cm}^2\\text{s}\\end{aligned}\\]<p>L = 2 µm = 2×10⁻⁴ cm.</p>"
+     ],
+     [
+      "(3) Atoms through 1 cm² in 1 hour",
+      "3",
+      "\\[\\begin{aligned}N &= J\\cdot A\\cdot t = 1.92\\times10^{13}\\times 1\\times 3600 \\\\ &\\approx 6.9\\times10^{16}\\ \\text{atoms}\\end{aligned}\\]"
+     ]
+    ]
+   },
+   {
+    "no": "Q4",
+    "marks": "7",
+    "parts": [
+     [
+      "Key requirements and properties of metallization layers.",
+      "7",
+      "<ul><li><b>Electrical</b>: low resistivity, ohmic (low) contact resistance to Si, resistant to <b>electromigration</b>.</li><li><b>Mechanical / chemical</b>: good <b>adhesion</b> to SiO₂, stable (no corrosion, no reaction/spiking into Si), low stress, survives later heat steps.</li><li><b>Process</b>: easy to deposit (sputter/evaporate) and to <b>pattern/etch</b>, good step coverage, can be bonded to (wire bond), compatible with the rest of the process.</li><li><b>Aluminium</b> meets most of these (low ρ, sticks to SiO₂, easy to etch, bondable) but has 4 problems: <b>junction spiking</b> (fix: Al-Si, barrier), <b>electromigration</b> (fix: Al-Cu), <b>hillocks</b>, <b>corrosion</b>. Modern chips use <b>Cu + barrier (Ta/TaN)</b> for lower resistance.</li></ul>"
+     ]
+    ]
+   },
+   {
+    "no": "Q5",
+    "marks": "15",
+    "parts": [
+     [
+      "Etching: outline, wet vs dry (mechanism, selectivity, anisotropy, applications).",
+      "9",
+      "<p>Etching transfers the resist pattern into the film below: coat → litho → <b>etch</b> → strip.</p><div class=\"tbl\"><table><tr><th></th><th>Wet</th><th>Dry (plasma)</th></tr><tr><td>Mechanism</td><td>liquid chemical dissolves the film (e.g. SiO₂ + 6HF → H₂SiF₆ + 2H₂O)</td><td>plasma: <b>ions</b> knock atoms out (physical) and/or <b>radicals</b> react to volatile gas (chemical, e.g. Si + 4F → SiF₄)</td></tr><tr><td>Selectivity</td><td><b>very high</b></td><td>lower; drops with more ion bombardment</td></tr><tr><td>Anisotropy</td><td><b>isotropic</b> (except KOH on crystalline Si)</td><td>tunable up to <b>highly anisotropic</b> (RIE, ion milling)</td></tr><tr><td>Pros / cons</td><td>cheap, simple; poor below ~2 µm, HF danger, waste</td><td>fine features, easy start/stop; expensive, surface damage, loading</td></tr><tr><td>Applications</td><td>blanket oxide removal, cleaning, BOE, KOH V-grooves (MEMS)</td><td>VLSI gates, contacts, trenches, DRIE for deep Si (MEMS, TSVs)</td></tr></table></div><p>Dry types: high-pressure plasma (chemical, isotropic) · <b>RIE</b> (chemical + ions, tunable) · ion milling (physical, anisotropic, not selective).</p>"
+     ],
+     [
+      "SiO₂ h<sub>f</sub> = 500 nm, v<sub>l</sub> = 10 nm/min, v<sub>v</sub> = 50 nm/min. (1) Lateral distance l",
+      "2",
+      "\\[\\begin{aligned}t &= \\dfrac{h_f}{v_v} = \\dfrac{500}{50} = 10\\ \\text{min} \\\\ l &= v_l\\, t = 10\\times10 = 100\\ \\text{nm}\\end{aligned}\\]"
+     ],
+     [
+      "(2) Degree of anisotropy A<sub>f</sub>",
+      "2",
+      "\\[A_f = 1 - \\dfrac{v_l}{v_v} = 1 - \\dfrac{10}{50} = 0.8\\]"
+     ],
+     [
+      "(3) Isotropic or anisotropic?",
+      "2",
+      "<p>A<sub>f</sub> = 0.8: <b>partially (mostly) anisotropic</b>. Not isotropic (that would be 0) and not perfectly anisotropic (1). Unusually directional for a wet etch, which is normally close to isotropic.</p>"
+     ]
+    ]
+   },
+   {
+    "no": "Q6",
+    "marks": "10",
+    "parts": [
+     [
+      "IC packaging process: die attach, bonding, encapsulation, thermal management; reliability and performance; levels and package types.",
+      "10",
+      "<div class=\"chain\"><span>Wafer test</span><i>→</i><span>Dicing</span><i>→</i><span>Die attach (epoxy / solder / eutectic)</span><i>→</i><span>Wire bond or flip-chip</span><i>→</i><span>Encapsulation (mold / underfill)</span><i>→</i><span>Trim, form or ball attach</span><i>→</i><span>Final test</span></div><ul><li><b>Bonding</b>: wire bonding (thermocompression 300–500 °C Au; ultrasonic room temp Al; thermosonic 100–240 °C Au/Cu) or <b>flip-chip</b> solder bumps (shortest path, most I/O).</li><li><b>Encapsulation</b>: transfer-molded epoxy (common) or hermetic ceramic/metal (harsh environments); underfill for flip-chip.</li><li><b>Thermal</b>: die → attach → spreader → TIM → heat sink; thermal vias in PCB.</li><li><b>Reliability</b>: protects from moisture, corrosion, shock; must handle <b>thermal cycling</b> (CTE mismatch cracks joints), popcorning, electromigration.</li><li><b>Performance</b>: shorter leads = lower R, L, C → faster, less noise; more I/O; smaller products.</li><li><b>Levels</b>: 0 die · 1 package · 2 PCB · 3 system.</li><li><b>Types</b>: through-hole DIP, PGA (industrial, rugged) · surface-mount SOIC, QFP · array <b>BGA</b> · <b>CSP</b> (≤ 1.2× die) · <b>WLCSP</b> (phones, wearables) · flip-chip BGA (CPUs, GPUs).</li></ul>"
+     ]
+    ]
+   },
+   {
+    "no": "Q7",
+    "marks": "10",
+    "parts": [
+     [
+      "Photolithography step by step; positive vs negative resist (exposure, pattern, resolution, applications).",
+      "10",
+      "<div class=\"chain\"><span>Clean + HMDS prime</span><i>→</i><span>Spin coat (2000–6000 rpm)</span><i>→</i><span>Soft bake 90–110 °C</span><i>→</i><span>Align + expose (UV through mask)</span><i>→</i><span>Develop</span><i>→</i><span>Hard bake 110–130 °C</span><i>→</i><span>Etch / implant</span><i>→</i><span>Strip resist</span></div><div class=\"tbl\"><table><tr><th></th><th>Positive</th><th>Negative</th></tr><tr><td>Exposure</td><td>UV breaks bonds → exposed part becomes <b>soluble</b></td><td>UV cross-links → exposed part becomes <b>insoluble</b></td></tr><tr><td>Pattern</td><td>same as mask</td><td>inverse of mask</td></tr><tr><td>Resolution</td><td><b>better</b> (no swelling)</td><td>worse (swells in developer)</td></tr><tr><td>Issue</td><td>poor adhesion → HMDS</td><td>swelling; image extends under mask edge</td></tr><tr><td>Applications</td><td>VLSI / CMOS fine patterning</td><td>PCBs, MEMS, older/coarse processes</td></tr></table></div>"
+     ]
+    ]
+   },
+   {
+    "no": "Q8",
+    "marks": "12",
+    "parts": [
+     [
+      "Dry oxidation, 150 nm, (100) Si, 1000 °C: time?",
+      "6",
+      "<p>Dry table at 1000 °C: A = 0.165 µm, B = 0.0117 µm²/h, τ = 0.37 h. x = 0.15 µm.</p>\\[\\begin{aligned}t &= \\dfrac{x^2 + A x}{B} - \\tau \\\\ &= \\dfrac{0.0225 + 0.02475}{0.0117} - 0.37 \\\\ &= 4.04 - 0.37 \\approx 3.67\\ \\text{h}\\ (\\approx 220\\ \\text{min})\\end{aligned}\\]"
+     ],
+     [
+      "Wet (steam) oxidation, same temperature: time?",
+      "6",
+      "<p>Wet table at 1000 °C: A = 0.226 µm, B = 0.287 µm²/h, τ = 0.</p>\\[\\begin{aligned}t &= \\dfrac{0.0225 + 0.0339}{0.287} - 0 \\\\ &\\approx 0.197\\ \\text{h}\\ (\\approx 11.8\\ \\text{min})\\end{aligned}\\]<p>Wet is about <b>19× faster</b> (H₂O diffuses faster and is more soluble in SiO₂), but dry gives a denser, higher-quality oxide (gate oxide).</p>"
+     ]
+    ]
+   },
+   {
+    "no": "Q9",
+    "marks": "8",
+    "parts": [
+     [
+      "Brief note on your assigned presentation topic (advanced IC fabrication).",
+      "8",
+      "<p>This depends on your own topic. Use this 5-part skeleton so every mark area is covered, and fill it from Chapter 3.4:</p><ol><li><b>What and why</b>: one line on the problem it solves (e.g. planar transistors leak below ~22 nm).</li><li><b>Process</b>: the key steps (e.g. GAA: Si/SiGe superlattice → fin etch → dummy gate → <b>selective SiGe release</b> → high-k / metal gate wraps the nanosheets).</li><li><b>Materials</b>: high-k (HfO₂), metal gates, Cu/Co/Ru interconnects, low-k dielectrics, SiGe, 2D materials (MoS₂).</li><li><b>Innovations</b>: FinFET → GAA → CFET, EUV / High-NA EUV, backside power delivery, 2.5D/3D ICs with TSVs, chiplets.</li><li><b>Impact</b>: better gate control → lower leakage, higher speed per watt, density; reliability concerns: heat in 3D stacks, TSV stress, electromigration, variability.</li></ol>"
+     ]
+    ]
+   }
+  ]
+ }
 }

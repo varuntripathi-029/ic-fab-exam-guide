@@ -60,7 +60,7 @@ const site: SiteConfig = {
   heroStats: [
     { label: 'chapters', value: 13 },
     { label: 'flowcharts', value: 31 },
-    { label: 'flashcards', value: 99 },
+    { label: 'flashcards', value: 105 },
     { label: 'quiz questions', value: 62 }
   ]
 };
